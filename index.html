@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,12 +83,12 @@
     }
 
     .nav-search {
-      padding: 10px 13px;
+      padding: 10px 38px 10px 13px;
       font-size: 14px;
     }
 
     .search {
-      padding: 15px;
+      padding: 15px 42px 15px 15px;
       margin: 15px 0 25px;
       font-size: 16px;
     }
@@ -118,10 +119,6 @@
       top: calc(100% + 8px);
       width: 280px;
       max-width: 85vw;
-    }
-
-    .search-results {
-      top: calc(100% - 25px);
     }
 
     .search-result {
@@ -226,6 +223,10 @@
       transition: transform 0.2s, border-color 0.2s;
     }
 
+    .game[hidden] {
+      display: none;
+    }
+
     .game:hover,
     .game:focus-visible {
       transform: translateY(-4px);
@@ -243,6 +244,64 @@
     .game p {
       color: var(--muted);
       font-size: 14px;
+    }
+
+    .category-count {
+      display: inline-block;
+      margin-left: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #302b50;
+      color: #ddd4ff;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 8px;
+      display: none;
+    }
+
+    .nav-search-container.has-value .search-clear,
+    .search-container.has-value .search-clear {
+      display: block;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #62548f;
+      border-radius: 50%;
+      background: #7954db;
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 20;
+    }
+
+    .back-to-top.visible {
+      display: block;
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      background: #9273ed;
+      outline: 2px solid white;
+      outline-offset: 2px;
     }
 
     .category {
@@ -315,6 +374,14 @@
           aria-expanded="false"
           autocomplete="off"
         >
+
+        <button
+          class="search-clear"
+          id="clearGameSearch"
+          type="button"
+          aria-label="Clear game search"
+        >×</button>
+
         <div
           class="nav-search-results"
           id="gameSearchResults"
@@ -346,13 +413,22 @@
           aria-label="Search categories"
           autocomplete="off"
         >
+
+        <button
+          class="search-clear"
+          id="clearCategorySearch"
+          type="button"
+          aria-label="Clear category search"
+        >×</button>
       </div>
 
       <div class="games" id="categoryList">
+
         <a href="arcade.html" class="game">
           <div class="game-icon" aria-hidden="true">🕹️</div>
           <h3>Arcade Games</h3>
           <span class="category">Arcade</span>
+          <span class="category-count" data-count-for="Arcade">4 games</span>
           <p>Enjoy classic arcade challenges and beat your high scores!</p>
         </a>
 
@@ -360,6 +436,7 @@
           <div class="game-icon" aria-hidden="true">🏎️</div>
           <h3>Racing Games</h3>
           <span class="category">Racing</span>
+          <span class="category-count" data-count-for="Racing">2 games</span>
           <p>Race through tracks, dodge obstacles, and chase the fastest times!</p>
         </a>
 
@@ -367,6 +444,7 @@
           <div class="game-icon" aria-hidden="true">🧩</div>
           <h3>Puzzle Games</h3>
           <span class="category">Puzzle</span>
+          <span class="category-count" data-count-for="Puzzle">3 games</span>
           <p>Put your brain to the test.</p>
         </a>
 
@@ -374,12 +452,25 @@
           <div class="game-icon" aria-hidden="true">⚔️</div>
           <h3>Action Games</h3>
           <span class="category">Action</span>
+          <span class="category-count" data-count-for="Action">2 games</span>
           <p>Jump into fast-paced games and exciting challenges!</p>
         </a>
+
       </div>
-      <p class="no-results" id="categoryNoResults" hidden>No categories found.</p>
+
+      <p class="no-results" id="categoryNoResults" hidden>
+        No categories found.
+      </p>
     </section>
   </main>
+
+  <button
+    class="back-to-top"
+    id="backToTop"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+  >↑</button>
 
   <footer>
     <p>© 2026 Squishlish's Unblocked Games</p>
@@ -388,45 +479,68 @@
 
   <script>
     const gameData = [
-      { name: "Level Devil", image: "images/level-devil.png", link: "level-devil.html" },
-      { name: "Fireboy and Watergirl", image: "images/fireboy-watergirl.png", link: "fireboy-watergirl.html" },
-      { name: "The Impossible Quiz", image: "images/the-impossible-quiz.png", link: "the-impossible-quiz.html" },
-      { name: "Moto X3M", image: "images/moto-x3m.png", link: "moto-x3m.html" },
-      { name: "Polytrack", image: "images/polytrack.png", link: "polytrack.html" },
-      { name: "Krunker.io", image: "images/krunker.png", link: "krunker.html" },
-      { name: "Geometry Dash", image: "images/geometry-dash.png", link: "geometry-dash.html" },
-      { name: "Slope", image: "images/slope.png", link: "slope.html" },
-      { name: "Stickman Hook", image: "images/stickman-hook.png", link: "stickman-hook.html" },
-      { name: "Flappy Bird", image: "images/flappy-bird.png", link: "flappy-bird.html" },
-      { name: "Crossy Road", image: "images/crossy-road.png", link: "crossy-road.html" },
-      { name: "Gulper.io", image: "images/gulper-io.png", link: "gulper-io.html" },
-      { name: "Paper.io 2", image: "images/paper-io-2.png", link: "paper-io-2.html" }
+      { name: "Level Devil", image: "images/level-devil.png", link: "level-devil.html", category: "Puzzle" },
+      { name: "Fireboy and Watergirl", image: "images/fireboy-watergirl.png", link: "fireboy-watergirl.html", category: "Puzzle" },
+      { name: "The Impossible Quiz", image: "images/the-impossible-quiz.png", link: "the-impossible-quiz.html", category: "Puzzle" },
+      { name: "Moto X3M", image: "images/moto-x3m.png", link: "moto-x3m.html", category: "Racing" },
+      { name: "Polytrack", image: "images/polytrack.png", link: "polytrack.html", category: "Racing" },
+      { name: "Krunker.io", image: "images/krunker.png", link: "krunker.html", category: "Action" },
+      { name: "Geometry Dash", image: "images/geometry-dash.png", link: "geometry-dash.html", category: "Action" },
+      { name: "Slope", image: "images/slope.png", link: "slope.html", category: "Arcade" },
+      { name: "Stickman Hook", image: "images/stickman-hook.png", link: "stickman-hook.html", category: "Arcade" },
+      { name: "Flappy Bird", image: "images/flappy-bird.png", link: "flappy-bird.html", category: "Arcade" },
+      { name: "Crossy Road", image: "images/crossy-road.png", link: "crossy-road.html", category: "Arcade" },
+      { name: "Gulper.io", image: "images/gulper-io.png", link: "gulper-io.html", category: "Multiplayer" },
+      { name: "Paper.io 2", image: "images/paper-io-2.png", link: "paper-io-2.html", category: "Multiplayer" }
     ];
 
     const gameSearch = document.getElementById("gameSearch");
     const gameSearchResults = document.getElementById("gameSearchResults");
+    const gameSearchContainer = document.querySelector(".nav-search-container");
+
     const categorySearch = document.getElementById("categorySearch");
+    const categorySearchContainer = document.querySelector(".search-container");
     const categoryCards = document.querySelectorAll("#categoryList .game");
     const categoryNoResults = document.getElementById("categoryNoResults");
 
+    const clearGameSearch = document.getElementById("clearGameSearch");
+    const clearCategorySearch = document.getElementById("clearCategorySearch");
+
+    // Automatically update category game counts.
+    document.querySelectorAll("[data-count-for]").forEach(counter => {
+      const total = gameData.filter(
+        game => game.category === counter.dataset.countFor
+      ).length;
+
+      counter.textContent = `${total} ${total === 1 ? "game" : "games"}`;
+    });
+
+    function closeGameSearchResults() {
+      gameSearchResults.style.display = "none";
+      gameSearch.setAttribute("aria-expanded", "false");
+    }
+
+    // Main game search.
     function showGameSearchResults() {
       const query = gameSearch.value.trim().toLowerCase();
+
       gameSearchResults.replaceChildren();
+      gameSearchContainer.classList.toggle("has-value", Boolean(query));
 
       if (!query) {
-        gameSearchResults.style.display = "none";
-        gameSearch.setAttribute("aria-expanded", "false");
+        closeGameSearchResults();
         return;
       }
 
       const matches = gameData.filter(game =>
-        game.name.toLowerCase().includes(query)
+        game.name.toLowerCase().includes(query) ||
+        game.category.toLowerCase().includes(query)
       );
 
       if (matches.length === 0) {
         const message = document.createElement("div");
         message.className = "no-results";
-        message.textContent = "No games found.";
+        message.textContent = "No games found. Try another name or category.";
         gameSearchResults.appendChild(message);
       } else {
         matches.forEach(game => {
@@ -440,10 +554,16 @@
           image.alt = "";
           image.loading = "lazy";
 
-          const name = document.createElement("span");
-          name.textContent = game.name;
+          const details = document.createElement("span");
+          details.textContent = game.name;
 
-          result.append(image, name);
+          const category = document.createElement("small");
+          category.textContent = game.category;
+          category.style.cssText =
+            "display:block;color:#aaa8bf;font-weight:normal;margin-top:3px;";
+
+          details.appendChild(category);
+          result.append(image, details);
           gameSearchResults.appendChild(result);
         });
       }
@@ -456,29 +576,90 @@
 
     gameSearch.addEventListener("keydown", event => {
       if (event.key === "Escape") {
-        gameSearchResults.style.display = "none";
-        gameSearch.setAttribute("aria-expanded", "false");
+        closeGameSearchResults();
+        gameSearch.blur();
+      }
+
+      if (event.key === "Enter") {
+        const firstResult = gameSearchResults.querySelector("a");
+
+        if (firstResult) {
+          window.location.href = firstResult.href;
+        }
       }
     });
 
+    // Clear the main search.
+    clearGameSearch.addEventListener("click", () => {
+      gameSearch.value = "";
+      showGameSearchResults();
+      gameSearch.focus();
+    });
+
+    // Category search.
     categorySearch.addEventListener("input", () => {
       const query = categorySearch.value.trim().toLowerCase();
       let visibleCount = 0;
 
+      categorySearchContainer.classList.toggle("has-value", Boolean(query));
+
       categoryCards.forEach(card => {
         const visible = card.textContent.toLowerCase().includes(query);
+
         card.hidden = !visible;
-        if (visible) visibleCount++;
+
+        if (visible) {
+          visibleCount++;
+        }
       });
 
       categoryNoResults.hidden = visibleCount !== 0;
     });
 
+    // Clear the category search.
+    clearCategorySearch.addEventListener("click", () => {
+      categorySearch.value = "";
+      categorySearch.dispatchEvent(new Event("input"));
+      categorySearch.focus();
+    });
+
+    // Close search results when clicking outside the search area.
     document.addEventListener("click", event => {
       if (!event.target.closest(".nav-search-container")) {
-        gameSearchResults.style.display = "none";
-        gameSearch.setAttribute("aria-expanded", "false");
+        closeGameSearchResults();
       }
+    });
+
+    // Press "/" to jump straight to game search.
+    document.addEventListener("keydown", event => {
+      const typing = ["INPUT", "TEXTAREA"].includes(
+        document.activeElement.tagName
+      );
+
+      if (
+        event.key === "/" &&
+        !typing &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+      ) {
+        event.preventDefault();
+        gameSearch.focus();
+      }
+    });
+
+    // Back-to-top button.
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("visible", window.scrollY > 350);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     });
   </script>
 </body>
