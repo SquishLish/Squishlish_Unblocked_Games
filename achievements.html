@@ -56,8 +56,8 @@
     nav a {
       color: white;
       text-decoration: none;
-      font-size: 14px;
       font-weight: bold;
+      font-size: 14px;
     }
 
     nav a:hover {
@@ -67,16 +67,16 @@
     main {
       max-width: 1150px;
       margin: auto;
-      padding: 40px 22px;
+      padding: 40px 20px;
     }
 
     .hero {
       text-align: center;
-      padding: 45px 20px;
-      background: linear-gradient(135deg, #302653, var(--page));
-      border: 1px solid #40365f;
-      border-radius: 18px;
-      margin-bottom: 28px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #29234f, var(--page));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 25px;
     }
 
     .hero h1 {
@@ -88,15 +88,13 @@
       color: var(--purple);
     }
 
-    .hero p {
+    .muted {
       color: var(--muted);
-      margin: 0;
-      line-height: 1.6;
     }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 15px;
       margin: 25px 0;
     }
@@ -104,33 +102,28 @@
     .stat {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 20px;
       text-align: center;
     }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
     .stat strong {
       display: block;
-      font-size: 28px;
+      font-size: 27px;
       color: var(--purple);
-      margin-top: 9px;
+      margin-top: 8px;
     }
 
-    .xp-panel {
+    .xp-section {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 22px;
+      border-radius: 12px;
+      padding: 20px;
       margin: 25px 0 35px;
     }
 
-    .xp-panel h2 {
-      margin: 0 0 8px;
+    .xp-section h2 {
+      margin: 0 0 10px;
       color: #c4b5fd;
       font-size: 20px;
     }
@@ -140,7 +133,7 @@
       background: #393653;
       border-radius: 20px;
       overflow: hidden;
-      margin-top: 12px;
+      margin: 12px 0 5px;
     }
 
     .xp-fill {
@@ -148,7 +141,7 @@
       width: 0%;
       background: linear-gradient(90deg, #7954db, #c4b5fd);
       border-radius: 20px;
-      transition: width 0.4s;
+      transition: width 0.4s ease;
     }
 
     .section-heading {
@@ -157,46 +150,42 @@
       font-size: 25px;
     }
 
-    .section-description {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 22px;
-    }
-
     .achievement-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 17px;
+      margin-top: 22px;
     }
 
-    /* ACHIEVEMENT SQUARES */
+    /* SQUARE ACHIEVEMENT CARDS */
 
     .achievement {
       aspect-ratio: 1 / 1;
-      min-width: 0;
+      min-height: 215px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       text-align: center;
+      gap: 10px;
       position: relative;
       overflow: hidden;
-      transition: 0.2s ease;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
 
     .achievement:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--purple);
     }
 
     .achievement.unlocked {
-      background: linear-gradient(145deg, #382b60, #242440 75%);
-      border: 1px solid #9575e8;
-      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.12);
+      border-color: #8066d1;
+      background: linear-gradient(145deg, #302653, #242440);
+      box-shadow: inset 0 0 25px rgba(167, 139, 250, 0.08);
     }
 
     .achievement.locked .achievement-icon {
@@ -204,18 +193,18 @@
       opacity: 0.45;
     }
 
-    .achievement-icon {
-      font-size: clamp(38px, 5vw, 53px);
-      margin: 5px 0 10px;
+    .achievement.locked h3 {
+      color: #aaa8bf;
     }
 
-    .achievement-content {
-      width: 100%;
+    .achievement-icon {
+      font-size: 42px;
+      line-height: 1.2;
     }
 
     .achievement h3 {
       font-size: 17px;
-      margin: 0 0 9px;
+      margin: 0;
     }
 
     .achievement p {
@@ -229,19 +218,17 @@
       color: #fbbf24;
       font-size: 12px;
       font-weight: bold;
-      margin-top: 12px;
+      margin-top: 2px;
     }
 
     .status {
-      display: inline-block;
-      margin-top: 13px;
       padding: 6px 11px;
-      border-radius: 7px;
+      border-radius: 20px;
       font-size: 10px;
       font-weight: bold;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       background: #393653;
-      color: var(--muted);
+      color: #aaa8bf;
     }
 
     .unlocked .status {
@@ -249,11 +236,10 @@
       color: #b6f2c5;
     }
 
-    .completion {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 18px;
-      text-align: center;
+    .achievement-progress {
+      font-size: 11px;
+      color: #c4b5fd;
+      min-height: 13px;
     }
 
     .actions {
@@ -273,13 +259,11 @@
       border: 0;
       cursor: pointer;
       font-weight: bold;
-      font-size: 14px;
-      transition: 0.2s;
+      transition: background 0.2s;
     }
 
     .btn:hover {
       background: #9273ed;
-      transform: translateY(-2px);
     }
 
     footer {
@@ -291,14 +275,31 @@
       font-size: 13px;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      main {
+        padding: 25px 15px;
+      }
+
       .achievement-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
+        gap: 10px;
       }
 
       .achievement {
+        min-height: 190px;
         padding: 13px;
+      }
+
+      .achievement-icon {
+        font-size: 34px;
       }
 
       .achievement h3 {
@@ -312,38 +313,11 @@
       .reward {
         font-size: 10px;
       }
-
-      .stats {
-        gap: 8px;
-      }
-
-      .stat {
-        padding: 13px 6px;
-      }
-
-      .stat strong {
-        font-size: 22px;
-      }
     }
 
-    @media (max-width: 380px) {
+    @media (max-width: 360px) {
       .achievement-grid {
         grid-template-columns: 1fr;
-      }
-
-      .achievement {
-        aspect-ratio: auto;
-        min-height: 235px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
       }
     }
   </style>
@@ -367,7 +341,9 @@
 
     <section class="hero">
       <h1>🏆 <span>ACHIEVEMENTS</span></h1>
-      <p>Complete challenges, earn rewards and become a Squishlish legend!</p>
+      <p class="muted">
+        Complete challenges, earn rewards and become a Squishlish legend!
+      </p>
     </section>
 
     <!-- PLAYER STATS -->
@@ -375,52 +351,55 @@
     <section class="stats">
 
       <div class="stat">
-        <div class="stat-label">LEVEL</div>
+        Level
         <strong id="level">1</strong>
       </div>
 
       <div class="stat">
-        <div class="stat-label">SQUISHTOKENS</div>
+        SquishTokens
         <strong id="tokens">0</strong>
       </div>
 
       <div class="stat">
-        <div class="stat-label">ACHIEVEMENTS</div>
-        <strong id="achievementCount">0 / 14</strong>
+        Achievements
+        <strong id="achievementCount">0 / 15</strong>
+      </div>
+
+      <div class="stat">
+        Games Visited
+        <strong id="gamesVisited">0 / 13</strong>
       </div>
 
     </section>
 
     <!-- XP PROGRESS -->
 
-    <section class="xp-panel">
+    <section class="xp-section">
       <h2>⭐ Your XP Progress</h2>
 
-      <p id="xpText" class="section-description">
-        0 / 100 XP
-      </p>
+      <p id="xpText" class="muted">0 / 100 XP</p>
 
       <div class="xp-track">
         <div class="xp-fill" id="xpFill"></div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENT COLLECTION -->
+    <!-- ACHIEVEMENTS -->
 
-    <h2 class="section-heading">🏆 Your Achievement Collection</h2>
+    <h2 class="section-heading">🏆 All Achievements</h2>
 
-    <p class="section-description">
-      There are 14 achievements to collect. How many can you unlock?
+    <p class="muted">
+      Unlock achievements automatically by exploring Squishlish.
     </p>
 
     <div class="achievement-grid" id="achievementGrid"></div>
 
-    <p class="completion" id="completionText"></p>
+    <!-- ACTIONS -->
 
     <div class="actions">
       <a href="shop.html" class="btn">🛍️ Visit the SquishShop</a>
       <a href="profile.html" class="btn">👤 View Profile</a>
-      <a href="library.html" class="btn">🎮 Play Games</a>
+      <a href="library.html" class="btn">🎮 Explore Games</a>
     </div>
 
   </main>
@@ -433,38 +412,44 @@
   <script src="progress.js"></script>
 
   <script>
+    // ==========================================
+    // ACHIEVEMENTS PAGE
+    // ==========================================
+
     const grid = document.getElementById("achievementGrid");
 
     function render() {
       const data = Squishlish.getProgress();
       const definitions = Squishlish.getAchievements();
 
-      const unlockedCount = data.achievements.length;
-      const totalCount = definitions.length;
+      const unlockedAchievements = data.achievements || [];
 
+      // Player stats
       document.getElementById("level").textContent = data.level;
 
       document.getElementById("tokens").textContent =
         data.tokens.toLocaleString();
 
       document.getElementById("achievementCount").textContent =
-        `${unlockedCount} / ${totalCount}`;
+        `${unlockedAchievements.length} / ${definitions.length}`;
 
-      const required = 100 + (data.level - 1) * 25;
+      document.getElementById("gamesVisited").textContent =
+        `${data.visitedGames.length} / ${Squishlish.allGames.length}`;
+
+      // XP progress
+      const required = Squishlish.nextLevelXP(data.level);
 
       document.getElementById("xpText").textContent =
         `${data.xp} / ${required} XP`;
 
       document.getElementById("xpFill").style.width =
-        `${Math.min(100, data.xp / required * 100)}%`;
+        `${Math.min(100, (data.xp / required) * 100)}%`;
 
-      document.getElementById("completionText").textContent =
-        `${unlockedCount} of ${totalCount} achievements unlocked`;
-
+      // Achievement cards
       grid.replaceChildren();
 
       definitions.forEach(item => {
-        const unlocked = data.achievements.includes(item.id);
+        const unlocked = unlockedAchievements.includes(item.id);
 
         const card = document.createElement("article");
         card.className = "achievement " +
@@ -473,9 +458,6 @@
         const icon = document.createElement("div");
         icon.className = "achievement-icon";
         icon.textContent = item.icon;
-
-        const content = document.createElement("div");
-        content.className = "achievement-content";
 
         const title = document.createElement("h3");
         title.textContent = item.title;
@@ -486,31 +468,39 @@
         const reward = document.createElement("div");
         reward.className = "reward";
         reward.textContent =
-          `⭐ ${item.xp} XP  ·  🪙 ${item.tokens} ST`;
+          `⭐ ${item.rewardXP} XP  •  🪙 ${item.rewardST} ST`;
 
         const status = document.createElement("span");
         status.className = "status";
-        status.textContent = unlocked
-          ? "✓ UNLOCKED"
-          : "🔒 LOCKED";
+        status.textContent = unlocked ? "✓ UNLOCKED" : "🔒 LOCKED";
 
-        content.append(title, description, reward);
-        card.append(icon, content, status);
+        const progressText = document.createElement("div");
+        progressText.className = "achievement-progress";
+        progressText.textContent = unlocked
+          ? "Challenge completed!"
+          : "Keep exploring Squishlish!";
+
+        card.append(
+          icon,
+          title,
+          description,
+          reward,
+          status,
+          progressText
+        );
 
         grid.appendChild(card);
       });
     }
 
+    // Initial display
     render();
 
-    window.addEventListener("storage", event => {
-      if (event.key === "squishlishProgress") {
-        render();
-      }
-    });
+    // Update whenever progress changes
+    window.addEventListener("squishlish:update", render);
 
-    window.addEventListener("squishlish:achievement", render);
-    window.addEventListener("squishlish:levelup", render);
+    // Also refresh when returning to the page
+    window.addEventListener("pageshow", render);
   </script>
 
 </body>
