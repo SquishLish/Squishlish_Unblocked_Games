@@ -273,6 +273,33 @@
       form.querySelector("button[type='submit']").disabled = busy;
     }
 
+    async function createProfileIfMissing(user) {
+      const { data: profile, error: readError } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (readError) throw readError;
+      if (profile) return;
+
+      const username = user.user_metadata?.username;
+
+      if (!username) {
+        throw new Error("No username was saved for this account.");
+      }
+
+      const { error: insertError } = await supabase
+        .from("profiles")
+        .insert({
+          id: user.id,
+          username,
+          cosmetics: {}
+        });
+
+      if (insertError) throw insertError;
+    }
+
     signupTab.addEventListener("click", () => {
       signupForm.classList.remove("hidden");
       loginForm.classList.add("hidden");
@@ -302,28 +329,33 @@
       const email = document.getElementById("signup-email").value.trim();
       const password = document.getElementById("signup-password").value;
 
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { username }
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo:
+              "https://squishlish.github.io/Squishlish_Unblocked_Games/account.html",
+            data: { username }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session && data.user) {
+          await createProfileIfMissing(data.user);
+          setMessage("Account created! Taking you to the homepage…");
+          window.location.href = "index.html";
+        } else {
+          setMessage(
+            "Account created. Check your email for a confirmation link. " +
+            "After confirming, log in here to finish setting up your profile."
+          );
         }
-      });
-
-      setBusy(signupForm, false);
-
-      if (error) {
-        setMessage(error.message);
-        return;
-      }
-
-      if (data.session) {
-        setMessage("Account created! Taking you to the homepage…");
-        window.location.href = "index.html";
-      } else {
-        setMessage(
-          "Account created. Check your email for a confirmation link, then log in."
-        );
+      } catch (error) {
+        setMessage(error.message || "Something went wrong creating your account.");
+      } finally {
+        setBusy(signupForm, false);
       }
     });
 
@@ -335,20 +367,26 @@
       const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-password").value;
 
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+      try {
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
 
-      setBusy(loginForm, false);
+        if (error) throw error;
 
-      if (error) {
-        setMessage(error.message);
-        return;
+        const { data, error: userError } = await supabase.auth.getUser();
+        if (userError) throw userError;
+
+        await createProfileIfMissing(data.user);
+
+        setMessage("Logged in! Taking you to the homepage…");
+        window.location.href = "index.html";
+      } catch (error) {
+        setMessage(error.message || "Something went wrong logging in.");
+      } finally {
+        setBusy(loginForm, false);
       }
-
-      setMessage("Logged in! Taking you to the homepage…");
-      window.location.href = "index.html";
     });
   </script>
 </body>
