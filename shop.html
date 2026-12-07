@@ -3,378 +3,532 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop | Squishlish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111126">
+  <title>Squishlish Shop</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --page: #111126;
+      --panel: #1c1b35;
+      --card: #242440;
+      --border: #383653;
+      --purple: #a78bfa;
+      --muted: #aaa8bf;
+      --white: #ffffff;
     }
 
     body {
       margin: 0;
-      background: #111126;
-      color: #ffffff;
+      background: var(--page);
+      color: var(--white);
       font-family: Arial, sans-serif;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
     header {
-      background: #191932;
-      padding: 18px 7%;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 17px 5%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #383653;
     }
 
     .logo {
-      color: #a78bfa;
+      color: var(--purple);
       font-size: 23px;
-      font-weight: bold;
-      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: 1px;
     }
 
     nav {
       display: flex;
-      align-items: center;
       gap: 18px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     nav a {
-      color: #ddd9f5;
-      text-decoration: none;
-      font-weight: bold;
+      color: var(--muted);
       font-size: 14px;
-      transition: 0.2s;
+      transition: .2s;
     }
 
-    nav a:hover {
-      color: #a78bfa;
+    nav a:hover,
+    nav a.active {
+      color: var(--purple);
     }
 
-    .token-display {
-      background: #242440;
-      border: 1px solid #a78bfa;
-      padding: 10px 16px;
-      border-radius: 12px;
-      color: #facc15;
+    .token-pill {
+      background: #30284b;
+      border: 1px solid #66519b;
+      padding: 10px 15px;
+      border-radius: 30px;
+      color: #f4d77b;
       font-weight: bold;
       white-space: nowrap;
     }
 
+    main {
+      width: min(1450px, 92%);
+      margin: 0 auto;
+      padding: 35px 0 70px;
+    }
+
     .hero {
-      text-align: center;
-      padding: 55px 20px 35px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(167,139,250,.24), transparent 30%),
+        linear-gradient(135deg, #242044, #19182e);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px;
+      margin-bottom: 30px;
+    }
+
+    .hero-tag {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     .hero h1 {
-      font-size: 42px;
-      margin: 0 0 12px;
-      color: #a78bfa;
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 12px 0;
     }
 
     .hero p {
-      color: #aaa8bf;
-      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 650px;
       margin: 0;
     }
 
-    .section {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 25px 25px 45px;
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: rgba(0,0,0,.2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat strong {
+      color: white;
+      display: block;
+      font-size: 19px;
+      margin-top: 4px;
     }
 
     .section-heading {
-      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 38px 0 17px;
     }
 
     .section-heading h2 {
-      font-size: 26px;
-      margin: 0 0 7px;
+      font-size: 25px;
+      margin: 0;
     }
 
     .section-heading p {
-      color: #aaa8bf;
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .pack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
-
-    .pack-card {
-      background: #1c1b35;
-      border: 1px solid #383653;
-      border-radius: 16px;
-      padding: 25px;
-      text-align: center;
-      transition: 0.2s;
-    }
-
-    .pack-card:hover {
-      transform: translateY(-5px);
-      border-color: #a78bfa;
-    }
-
-    .pack-icon {
-      font-size: 55px;
-      margin-bottom: 12px;
-    }
-
-    .pack-card h3 {
-      font-size: 21px;
-      margin: 0 0 8px;
-    }
-
-    .pack-card p {
-      color: #aaa8bf;
+      color: var(--muted);
+      margin: 6px 0 0;
       font-size: 13px;
-      line-height: 1.6;
-      min-height: 42px;
     }
 
-    .pack-price {
-      color: #facc15;
-      font-size: 20px;
-      font-weight: bold;
-      margin: 18px 0;
+    .category-bar {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
-    .shop-button {
-      border: none;
-      background: #8b5cf6;
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
-      padding: 12px 20px;
-      border-radius: 9px;
+    .category-button {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 11px 15px;
       cursor: pointer;
+      transition: .2s;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .category-button:hover {
+      border-color: var(--purple);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .category-button.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #171326;
+    }
+
+    .category-count {
+      opacity: .7;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) 190px 190px;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filters input,
+    .filters select {
       width: 100%;
-      transition: 0.2s;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 11px;
+      padding: 13px 14px;
+      outline: none;
     }
 
-    .shop-button:hover:not(:disabled) {
-      background: #a78bfa;
-      transform: scale(1.02);
+    .filters input:focus,
+    .filters select:focus {
+      border-color: var(--purple);
     }
 
-    .shop-button:disabled {
-      background: #41405b;
-      color: #aaa8bf;
-      cursor: not-allowed;
-      transform: none;
+    .catalogue-info {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 15px 2px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: .2s;
+      overflow: hidden;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .item-card.owned {
+      border-color: #4b8c70;
+    }
+
+    .item-art {
+      height: 125px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle, rgba(167,139,250,.17), transparent 65%),
+        #1b1a31;
+      display: grid;
+      place-items: center;
+      font-size: 57px;
+      margin-bottom: 14px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 7px;
+      min-height: 36px;
+      line-height: 1.3;
+    }
+
+    .item-category {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 12px;
     }
 
     .rarity {
       display: inline-block;
-      font-size: 11px;
+      width: fit-content;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      margin-top: 5px;
+      letter-spacing: .5px;
+      margin-bottom: 13px;
     }
 
-    .rarity-Common {
-      background: #41405b;
-      color: #e2e0ed;
+    .rarity.Common {
+      background: #454552;
+      color: #e0e0e8;
     }
 
-    .rarity-Uncommon {
-      background: #14532d;
-      color: #86efac;
+    .rarity.Uncommon {
+      background: #204d3c;
+      color: #8cf0bd;
     }
 
-    .rarity-Rare {
-      background: #1e3a8a;
-      color: #93c5fd;
+    .rarity.Rare {
+      background: #263d75;
+      color: #9dbbff;
     }
 
-    .rarity-Epic {
-      background: #581c87;
-      color: #d8b4fe;
+    .rarity.Epic {
+      background: #593078;
+      color: #e0adff;
     }
 
-    .rarity-Legendary {
-      background: #713f12;
-      color: #fde68a;
+    .rarity.Legendary {
+      background: #75551f;
+      color: #ffdc80;
     }
 
-    .cosmetic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .cosmetic-card {
-      background: #1c1b35;
-      border: 1px solid #383653;
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      transition: 0.2s;
-    }
-
-    .cosmetic-card:hover {
-      transform: translateY(-4px);
-      border-color: #a78bfa;
-    }
-
-    .cosmetic-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    .cosmetic-card h3 {
-      margin: 5px 0;
-      font-size: 17px;
-    }
-
-    .cosmetic-slot {
-      color: #aaa8bf;
-      font-size: 12px;
-      margin: 8px 0 13px;
-    }
-
-    .cosmetic-price {
-      color: #facc15;
+    .price {
+      color: #f4d77b;
       font-weight: bold;
-      margin: 14px 0;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .buy-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      background: var(--purple);
+      color: #171326;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .buy-button:hover {
+      filter: brightness(1.12);
+      transform: scale(1.04);
+    }
+
+    .buy-button:disabled {
+      background: #464456;
+      color: #aaa8bf;
+      cursor: default;
+      transform: none;
+      filter: none;
     }
 
     .owned-label {
-      color: #86efac;
-      font-size: 13px;
+      color: #83e0ad;
+      font-size: 12px;
       font-weight: bold;
-      padding: 12px;
     }
 
-    .bottom-link {
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 15px;
       text-align: center;
-      padding: 10px 20px 55px;
+      padding: 45px 20px;
+      color: var(--muted);
     }
 
-    .bottom-link a {
-      color: #a78bfa;
-      text-decoration: none;
+    .empty-state .emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* BOOSTER PACKS */
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .pack-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .pack-icon {
+      font-size: 49px;
+      margin-bottom: 12px;
+    }
+
+    .pack-card h3 {
+      margin: 5px 0 9px;
+    }
+
+    .pack-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 40px;
+    }
+
+    .pack-price {
+      color: #f4d77b;
       font-weight: bold;
+      margin: 16px 0;
     }
 
-    .bottom-link a:hover {
-      text-decoration: underline;
+    .pack-button {
+      background: var(--purple);
+      color: #171326;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 17px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .pack-button:hover {
+      filter: brightness(1.12);
+    }
+
+    .shop-note {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-top: 25px;
+      font-size: 13px;
+      line-height: 1.6;
     }
 
     footer {
       text-align: center;
-      padding: 25px;
-      color: #77758e;
+      color: var(--muted);
+      padding: 30px 15px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
-      border-top: 1px solid #383653;
     }
 
-    /* Pack reveal popup */
-
-    .popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 5, 15, 0.85);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      padding: 20px;
-    }
-
-    .popup-overlay.show {
-      display: flex;
-    }
-
-    .popup {
-      background: #242440;
-      border: 2px solid #a78bfa;
-      border-radius: 20px;
-      padding: 35px;
-      max-width: 390px;
-      width: 100%;
-      text-align: center;
-      animation: reveal 0.35s ease;
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: scale(0.75);
+    @media(max-width: 800px) {
+      .filters {
+        grid-template-columns: 1fr 1fr;
       }
-      to {
-        opacity: 1;
-        transform: scale(1);
+
+      .filters input {
+        grid-column: 1 / -1;
+      }
+
+      .pack-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    .popup-icon {
-      font-size: 75px;
-      margin: 10px 0;
-    }
-
-    .popup h2 {
-      color: #a78bfa;
-      margin: 10px 0;
-    }
-
-    .popup p {
-      color: #c4c1d9;
-      line-height: 1.5;
-    }
-
-    .popup .shop-button {
-      margin-top: 15px;
-    }
-
-    .message {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #242440;
-      border: 1px solid #a78bfa;
-      color: white;
-      padding: 13px 20px;
-      border-radius: 10px;
-      z-index: 20000;
-      display: none;
-      text-align: center;
-      max-width: calc(100vw - 30px);
-    }
-
-    .message.show {
-      display: block;
-    }
-
-    @media (max-width: 600px) {
+    @media(max-width: 500px) {
       header {
-        justify-content: center;
-        text-align: center;
+        padding: 15px 4%;
       }
 
       nav {
-        justify-content: center;
+        gap: 12px;
       }
 
-      .hero h1 {
-        font-size: 32px;
+      main {
+        width: 94%;
       }
 
-      .section {
-        padding-left: 18px;
-        padding-right: 18px;
+      .hero {
+        padding: 25px;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .filters input {
+        grid-column: auto;
+      }
+
+      .item-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .item-card {
+        padding: 11px;
+      }
+
+      .item-art {
+        height: 100px;
+        font-size: 45px;
+      }
+
+      .item-name {
+        font-size: 13px;
+      }
+
+      .item-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .buy-button {
+        width: 100%;
       }
     }
   </style>
@@ -383,294 +537,433 @@
 <body>
 
   <header>
-    <a href="index.html" class="logo">🎮 SQUISHLISH</a>
+    <a class="logo" href="index.html">🎮 SQUISHLISH</a>
 
     <nav>
       <a href="index.html">Home</a>
       <a href="library.html">Games</a>
       <a href="achievements.html">Achievements</a>
       <a href="profile.html">Profile</a>
-      <a href="shop.html">Shop</a>
+      <a href="shop.html" class="active">Shop</a>
     </nav>
 
-    <div class="token-display" id="tokenBalance">
-      🪙 0 ST
+    <div class="token-pill">
+      🪙 <span id="headerTokens">0</span> ST
     </div>
   </header>
 
-  <section class="hero">
-    <h1>🛍️ Squishlish Shop</h1>
-    <p>Spend your SquishTokens and customise your avatar!</p>
-  </section>
+  <main>
 
-  <!-- BOOSTER PACKS -->
+    <section class="hero">
+      <div class="hero-tag">THE SQUISHLISH MARKETPLACE</div>
+      <h1>The Mega Shop 🛍️</h1>
+      <p>
+        200 cosmetics. 9 categories. Endless ways to customise your
+        Squishlish avatar. Spend your SquishTokens and build your collection!
+      </p>
 
-  <section class="section">
-    <div class="section-heading">
-      <h2>🎁 Cosmetic Booster Packs</h2>
-      <p>Open a pack and discover a random cosmetic!</p>
-    </div>
+      <div class="hero-stats">
+        <div class="stat">
+          Your balance
+          <strong>🪙 <span id="heroTokens">0</span> ST</strong>
+        </div>
 
-    <div class="pack-grid">
+        <div class="stat">
+          Cosmetics owned
+          <strong><span id="ownedCount">0</span> / 200</strong>
+        </div>
 
-      <div class="pack-card">
-        <div class="pack-icon">📦</div>
-        <h3>Basic Pack</h3>
-        <span class="rarity rarity-Common">Common - Uncommon</span>
-        <p>A great way to start building your cosmetic collection.</p>
-        <div class="pack-price">🪙 150 ST</div>
-        <button class="shop-button" onclick="openBoosterPack('basic')">
-          Open Basic Pack
-        </button>
+        <div class="stat">
+          Catalogue size
+          <strong>200 items</strong>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>🎁 Booster Packs</h2>
+          <p>Take a chance and unlock a random cosmetic!</p>
+        </div>
       </div>
 
-      <div class="pack-card">
-        <div class="pack-icon">💎</div>
-        <h3>Rare Pack</h3>
-        <span class="rarity rarity-Rare">Rare or better</span>
-        <p>Contains a guaranteed Rare, Epic or Legendary cosmetic.</p>
-        <div class="pack-price">🪙 350 ST</div>
-        <button class="shop-button" onclick="openBoosterPack('rare')">
-          Open Rare Pack
-        </button>
+      <div class="pack-grid">
+
+        <article class="pack-card">
+          <div class="pack-icon">📦</div>
+          <h3>Basic Pack</h3>
+          <p>
+            A random Common or Uncommon cosmetic.
+            A great way to start your collection.
+          </p>
+          <div class="pack-price">🪙 150 ST</div>
+          <button class="pack-button" data-pack="basic">
+            Open Basic Pack
+          </button>
+        </article>
+
+        <article class="pack-card">
+          <div class="pack-icon">💎</div>
+          <h3>Rare Pack</h3>
+          <p>
+            Guaranteed Rare, Epic, or Legendary rarity.
+            Better rewards await!
+          </p>
+          <div class="pack-price">🪙 350 ST</div>
+          <button class="pack-button" data-pack="rare">
+            Open Rare Pack
+          </button>
+        </article>
+
+        <article class="pack-card">
+          <div class="pack-icon">👑</div>
+          <h3>Legendary Pack</h3>
+          <p>
+            Guaranteed Epic or Legendary rarity.
+            The ultimate pack.
+          </p>
+          <div class="pack-price">🪙 750 ST</div>
+          <button class="pack-button" data-pack="legendary">
+            Open Legendary Pack
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>🛒 Cosmetic Catalogue</h2>
+          <p>Browse all 200 items and find your next favourite.</p>
+        </div>
       </div>
 
-      <div class="pack-card">
-        <div class="pack-icon">👑</div>
-        <h3>Legendary Pack</h3>
-        <span class="rarity rarity-Legendary">Epic or Legendary</span>
-        <p>Your chance to unlock some of the rarest cosmetics!</p>
-        <div class="pack-price">🪙 750 ST</div>
-        <button class="shop-button" onclick="openBoosterPack('legendary')">
-          Open Legendary Pack
-        </button>
+      <div class="category-bar" id="categoryBar"></div>
+
+      <div class="filters">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="🔍 Search cosmetics..."
+          autocomplete="off"
+        >
+
+        <select id="rarityFilter">
+          <option value="all">All rarities</option>
+          <option value="Common">Common</option>
+          <option value="Uncommon">Uncommon</option>
+          <option value="Rare">Rare</option>
+          <option value="Epic">Epic</option>
+          <option value="Legendary">Legendary</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="default">Default order</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+          <option value="rarity">Rarity: Highest First</option>
+        </select>
       </div>
 
-    </div>
-  </section>
+      <div class="catalogue-info">
+        <span id="resultsLabel">Showing all 200 items</span>
+        <span id="ownedLabel">0 owned</span>
+      </div>
 
-  <!-- COSMETIC STORE -->
+      <div class="item-grid" id="itemGrid"></div>
 
-  <section class="section">
-    <div class="section-heading">
-      <h2>✨ Cosmetic Store</h2>
-      <p>Buy individual cosmetics instead of relying on booster packs.</p>
-    </div>
+      <div class="shop-note">
+        💡 <strong>Shop tip:</strong> You earn SquishTokens through
+        achievements, level-ups, and playtime rewards. Purchased cosmetics
+        are added to your collection and can be equipped on your profile.
+      </div>
+    </section>
 
-    <div class="cosmetic-grid" id="cosmeticGrid">
-      <!-- Generated by JavaScript -->
-    </div>
-  </section>
-
-  <div class="bottom-link">
-    <p>Want to equip your new cosmetics?</p>
-    <a href="profile.html">👤 Visit your Profile →</a>
-  </div>
+  </main>
 
   <footer>
-    © Squishlish — PLAY MORE. WORRY LESS.
+    🎮 SQUISHLISH · PLAY MORE. WORRY LESS.
   </footer>
-
-  <!-- PACK REVEAL -->
-
-  <div class="popup-overlay" id="popupOverlay">
-    <div class="popup">
-      <h2 id="popupHeading">🎉 YOU GOT A NEW COSMETIC!</h2>
-      <div class="popup-icon" id="popupIcon">👑</div>
-      <h3 id="popupName">Golden Crown</h3>
-      <span class="rarity rarity-Legendary" id="popupRarity">
-        Legendary
-      </span>
-      <p id="popupDescription">
-        A brand-new cosmetic has been added to your collection!
-      </p>
-      <button class="shop-button" onclick="closePopup()">
-        Awesome!
-      </button>
-    </div>
-  </div>
-
-  <div class="message" id="shopMessage"></div>
 
   <script src="progress.js"></script>
 
   <script>
-    // ==========================================
-    // SHOP JAVASCRIPT
-    // ==========================================
+    (() => {
+      "use strict";
 
-    const shop = window.Squishlish;
+      const shop = window.Squishlish;
 
-    if (!shop) {
-      document.getElementById("cosmeticGrid").textContent =
-        "Could not load the Squishlish progression system. Please check progress.js.";
-      throw new Error("Squishlish progression system not found.");
-    }
-
-    function updateBalance() {
-      const progress = shop.getProgress();
-
-      document.getElementById("tokenBalance").textContent =
-        `🪙 ${progress.tokens.toLocaleString()} ST`;
-    }
-
-    function showMessage(message) {
-      const element = document.getElementById("shopMessage");
-
-      element.textContent = message;
-      element.classList.add("show");
-
-      setTimeout(() => {
-        element.classList.remove("show");
-      }, 2500);
-    }
-
-    function renderCosmetics() {
-      const grid = document.getElementById("cosmeticGrid");
-
-      grid.innerHTML = "";
-
-      const cosmetics = shop.getCosmetics();
-      const prices = shop.getCosmeticPrices();
-
-      cosmetics.forEach(cosmetic => {
-        const owned = shop.ownsCosmetic(cosmetic.id);
-        const price = prices[cosmetic.id];
-
-        const card = document.createElement("div");
-        card.className = "cosmetic-card";
-
-        const icon = document.createElement("div");
-        icon.className = "cosmetic-icon";
-        icon.textContent = cosmetic.icon;
-
-        const title = document.createElement("h3");
-        title.textContent = cosmetic.name;
-
-        const rarity = document.createElement("span");
-        rarity.className = `rarity rarity-${cosmetic.rarity}`;
-        rarity.textContent = cosmetic.rarity;
-
-        const slot = document.createElement("div");
-        slot.className = "cosmetic-slot";
-        slot.textContent = `Slot: ${cosmetic.slot}`;
-
-        card.appendChild(icon);
-        card.appendChild(title);
-        card.appendChild(rarity);
-        card.appendChild(slot);
-
-        if (owned) {
-          const label = document.createElement("div");
-          label.className = "owned-label";
-          label.textContent = "✓ OWNED";
-
-          card.appendChild(label);
-        } else {
-          const priceElement = document.createElement("div");
-          priceElement.className = "cosmetic-price";
-          priceElement.textContent = `🪙 ${price} ST`;
-
-          const button = document.createElement("button");
-          button.className = "shop-button";
-          button.textContent = "Buy Cosmetic";
-
-          button.disabled = shop.getProgress().tokens < price;
-
-          button.addEventListener("click", () => {
-            purchaseCosmetic(cosmetic.id);
-          });
-
-          card.appendChild(priceElement);
-          card.appendChild(button);
-        }
-
-        grid.appendChild(card);
-      });
-    }
-
-    // ==========================================
-    // BUY COSMETIC
-    // ==========================================
-
-    function purchaseCosmetic(id) {
-      const result = shop.buyCosmetic(id);
-
-      showMessage(result.message);
-
-      if (result.success) {
-        updateBalance();
-        renderCosmetics();
-      }
-    }
-
-    // ==========================================
-    // OPEN BOOSTER PACK
-    // ==========================================
-
-    function openBoosterPack(packId) {
-      const result = shop.openPack(packId);
-
-      if (!result.success) {
-        showMessage(result.message);
+      if (!shop) {
+        document.getElementById("itemGrid").innerHTML =
+          '<div class="empty-state">Could not load the shop. Check that progress.js is connected correctly.</div>';
         return;
       }
 
-      updateBalance();
-      renderCosmetics();
+      const categories = shop.getShopCategories();
+      const cosmetics = shop.getCosmetics();
+      const prices = shop.getCosmeticPrices();
 
-      const cosmetic = result.cosmetic;
+      let activeCategory = "all";
 
-      document.getElementById("popupHeading").textContent =
-        "🎉 YOU GOT A NEW COSMETIC!";
+      const categoryBar = document.getElementById("categoryBar");
+      const itemGrid = document.getElementById("itemGrid");
+      const searchInput = document.getElementById("searchInput");
+      const rarityFilter = document.getElementById("rarityFilter");
+      const sortFilter = document.getElementById("sortFilter");
 
-      document.getElementById("popupIcon").textContent =
-        cosmetic.icon;
-
-      document.getElementById("popupName").textContent =
-        cosmetic.name;
-
-      const rarity = document.getElementById("popupRarity");
-
-      rarity.textContent = cosmetic.rarity;
-      rarity.className = `rarity rarity-${cosmetic.rarity}`;
-
-      document.getElementById("popupDescription").textContent =
-        `${cosmetic.name} has been added to your collection! Visit your profile to equip it.`;
-
-      document.getElementById("popupOverlay").classList.add("show");
-    }
-
-    function closePopup() {
-      document.getElementById("popupOverlay").classList.remove("show");
-    }
-
-    document.getElementById("popupOverlay").addEventListener("click", event => {
-      if (event.target.id === "popupOverlay") {
-        closePopup();
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        })[character]);
       }
-    });
 
-    // ==========================================
-    // INITIALISE SHOP
-    // ==========================================
-
-    updateBalance();
-    renderCosmetics();
-
-    // Refresh the shop if progress changes elsewhere.
-    window.addEventListener("storage", event => {
-      if (event.key === "squishlishProgress") {
-        updateBalance();
-        renderCosmetics();
+      function getProgress() {
+        return shop.getProgress();
       }
-    });
 
-    window.addEventListener("pageshow", () => {
-      updateBalance();
-      renderCosmetics();
-    });
+      function updateStats() {
+        const progress = getProgress();
+        const owned = progress.cosmetics.length;
+
+        document.getElementById("headerTokens").textContent =
+          progress.tokens.toLocaleString();
+
+        document.getElementById("heroTokens").textContent =
+          progress.tokens.toLocaleString();
+
+        document.getElementById("ownedCount").textContent = owned;
+        document.getElementById("ownedLabel").textContent =
+          `${owned} owned`;
+      }
+
+      function renderCategories() {
+        const progress = getProgress();
+
+        const buttons = [{
+          id: "all",
+          name: "All Items",
+          icon: "🛍️",
+          count: cosmetics.length
+        }];
+
+        categories.forEach(category => {
+          buttons.push({
+            id: category.id,
+            name: category.name,
+            icon: category.icon,
+            count: cosmetics.filter(item =>
+              item.category === category.id
+            ).length
+          });
+        });
+
+        categoryBar.innerHTML = buttons.map(category => `
+          <button
+            class="category-button ${activeCategory === category.id ? "active" : ""}"
+            data-category="${escapeHTML(category.id)}"
+          >
+            ${category.icon} ${escapeHTML(category.name)}
+            <span class="category-count">${category.count}</span>
+          </button>
+        `).join("");
+
+        categoryBar.querySelectorAll("[data-category]").forEach(button => {
+          button.addEventListener("click", () => {
+            activeCategory = button.dataset.category;
+            renderCategories();
+            renderItems();
+          });
+        });
+      }
+
+      function getFilteredItems() {
+        const search = searchInput.value.trim().toLowerCase();
+        const rarity = rarityFilter.value;
+        const sort = sortFilter.value;
+
+        let items = cosmetics.filter(item => {
+          const matchesCategory =
+            activeCategory === "all" ||
+            item.category === activeCategory;
+
+          const matchesSearch =
+            item.name.toLowerCase().includes(search) ||
+            item.categoryName.toLowerCase().includes(search) ||
+            item.rarity.toLowerCase().includes(search);
+
+          const matchesRarity =
+            rarity === "all" || item.rarity === rarity;
+
+          return matchesCategory && matchesSearch && matchesRarity;
+        });
+
+        if (sort === "price-low") {
+          items.sort((a, b) => prices[a.id] - prices[b.id]);
+        }
+
+        if (sort === "price-high") {
+          items.sort((a, b) => prices[b.id] - prices[a.id]);
+        }
+
+        if (sort === "name") {
+          items.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        if (sort === "rarity") {
+          const rarityOrder = [
+            "Legendary", "Epic", "Rare", "Uncommon", "Common"
+          ];
+
+          items.sort((a, b) =>
+            rarityOrder.indexOf(a.rarity) -
+            rarityOrder.indexOf(b.rarity)
+          );
+        }
+
+        return items;
+      }
+
+      function renderItems() {
+        const progress = getProgress();
+        const items = getFilteredItems();
+
+        document.getElementById("resultsLabel").textContent =
+          `Showing ${items.length} of ${cosmetics.length} items`;
+
+        if (!items.length) {
+          itemGrid.innerHTML = `
+            <div class="empty-state">
+              <div class="emoji">🔎</div>
+              <strong>No cosmetics found!</strong>
+              <p>Try another search or change your filters.</p>
+            </div>
+          `;
+          return;
+        }
+
+        itemGrid.innerHTML = items.map(item => {
+          const owned = progress.cosmetics.includes(item.id);
+          const price = prices[item.id];
+
+          let buttonHTML = "";
+
+          if (owned) {
+            buttonHTML = `
+              <span class="owned-label">✓ Owned</span>
+            `;
+          } else if (progress.tokens < price) {
+            buttonHTML = `
+              <button class="buy-button" disabled>
+                Need more ST
+              </button>
+            `;
+          } else {
+            buttonHTML = `
+              <button
+                class="buy-button"
+                data-buy="${escapeHTML(item.id)}"
+              >
+                Buy
+              </button>
+            `;
+          }
+
+          return `
+            <article class="item-card ${owned ? "owned" : ""}">
+              <div class="item-art">${item.icon}</div>
+
+              <div class="item-name">
+                ${escapeHTML(item.name)}
+              </div>
+
+              <div class="item-category">
+                ${escapeHTML(item.categoryName)}
+              </div>
+
+              <span class="rarity ${escapeHTML(item.rarity)}">
+                ${escapeHTML(item.rarity)}
+              </span>
+
+              <div class="item-bottom">
+                <span class="price">🪙 ${price.toLocaleString()} ST</span>
+                ${buttonHTML}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        itemGrid.querySelectorAll("[data-buy]").forEach(button => {
+          button.addEventListener("click", () => {
+            const result = shop.buyCosmetic(button.dataset.buy);
+
+            if (!result.success) {
+              alert(result.message);
+              return;
+            }
+
+            updateStats();
+            renderItems();
+          });
+        });
+      }
+
+      function buyPack(packId) {
+        const result = shop.openPack(packId);
+
+        if (!result.success) {
+          alert(result.message);
+          return;
+        }
+
+        updateStats();
+        renderItems();
+
+        alert(
+          `🎉 YOU GOT A NEW COSMETIC!\n\n` +
+          `${result.cosmetic.icon} ${result.cosmetic.name}\n` +
+          `Rarity: ${result.cosmetic.rarity}\n\n` +
+          `Your new cosmetic has been added to your collection!`
+        );
+      }
+
+      document.querySelectorAll("[data-pack]").forEach(button => {
+        button.addEventListener("click", () => {
+          buyPack(button.dataset.pack);
+        });
+      });
+
+      searchInput.addEventListener("input", renderItems);
+      rarityFilter.addEventListener("change", renderItems);
+      sortFilter.addEventListener("change", renderItems);
+
+      window.addEventListener("squishlish:update", () => {
+        updateStats();
+        renderCategories();
+        renderItems();
+      });
+
+      window.addEventListener("pageshow", () => {
+        updateStats();
+        renderCategories();
+        renderItems();
+      });
+
+      updateStats();
+      renderCategories();
+      renderItems();
+
+      console.log(
+        `Squishlish Shop loaded: ${cosmetics.length} cosmetics`
+      );
+    })();
   </script>
-   <script src="progress.js"></script>
+
 </body>
 </html>
