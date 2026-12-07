@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -16,7 +15,6 @@
     "multiplayer"
   ];
 
-  // Canonical game IDs and their categories.
   const GAME_CATEGORIES = {
     "flappy-bird": "arcade",
     "slope": "arcade",
@@ -244,6 +242,20 @@
   };
 
   // ==========================================
+  // PLAYTIME REWARD SETTINGS
+  // ==========================================
+
+  const PLAYTIME_SETTINGS = {
+    xpInterval: 10 * 60,       // 10 minutes
+    xpReward: 25,
+
+    tokenInterval: 15 * 60,    // 15 minutes
+    tokenReward: 25,
+
+    saveInterval: 5            // Save every 5 seconds
+  };
+
+  // ==========================================
   // DEFAULT PLAYER DATA
   // ==========================================
 
@@ -251,15 +263,23 @@
     xp: 0,
     level: 1,
     tokens: 0,
+
     achievements: [],
     visitedGames: [],
     visitedCategories: [],
+
     cosmetics: [],
+
     equipped: {
       hat: null,
       glasses: null,
       effect: null
-    }
+    },
+
+    // Playtime tracking
+    playtimeSeconds: 0,
+    playtimeXPClaimed: 0,
+    playtimeSTClaimed: 0
   };
 
   function cloneDefault() {
@@ -269,9 +289,11 @@
   function loadProgress() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+
       if (!saved) return cloneDefault();
 
       const parsed = JSON.parse(saved);
+
       const data = {
         ...cloneDefault(),
         ...parsed
@@ -304,12 +326,28 @@
       data.level = Math.max(1, Number(data.level) || 1);
       data.tokens = Math.max(0, Number(data.tokens) || 0);
 
+      data.playtimeSeconds = Math.max(
+        0,
+        Number(data.playtimeSeconds) || 0
+      );
+
+      data.playtimeXPClaimed = Math.max(
+        0,
+        Number(data.playtimeXPClaimed) || 0
+      );
+
+      data.playtimeSTClaimed = Math.max(
+        0,
+        Number(data.playtimeSTClaimed) || 0
+      );
+
       // Convert old game aliases to canonical IDs.
       data.visitedGames = [...new Set(
         data.visitedGames.map(game => GAME_ALIASES[game] || game)
       )];
 
       return data;
+
     } catch (error) {
       console.error("Could not load Squishlish progress:", error);
       return cloneDefault();
@@ -318,14 +356,17 @@
 
   let progress = loadProgress();
 
-  function save() {
+  // notify=false saves without triggering page refresh listeners.
+  function save(notify = true) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch (error) {
       console.error("Could not save Squishlish progress:", error);
     }
 
-    window.dispatchEvent(new CustomEvent("squishlish:update"));
+    if (notify) {
+      window.dispatchEvent(new CustomEvent("squishlish:update"));
+    }
   }
 
   // ==========================================
@@ -369,9 +410,13 @@
         animation: squish-toast-out .25s ease forwards;
       }
 
-      .squishlish-toast-icon { font-size: 32px; }
+      .squishlish-toast-icon {
+        font-size: 32px;
+      }
 
-      .squishlish-toast-content { flex: 1; }
+      .squishlish-toast-content {
+        flex: 1;
+      }
 
       .squishlish-toast-heading {
         color: #a78bfa;
@@ -401,12 +446,21 @@
       }
 
       @keyframes squish-toast-in {
-        from { opacity: 0; transform: translateX(25px); }
-        to { opacity: 1; transform: translateX(0); }
+        from {
+          opacity: 0;
+          transform: translateX(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
       }
 
       @keyframes squish-toast-out {
-        to { opacity: 0; transform: translateX(25px); }
+        to {
+          opacity: 0;
+          transform: translateX(25px);
+        }
       }
 
       @media(max-width:480px) {
@@ -423,11 +477,13 @@
     const container = document.createElement("div");
     container.id = "squishlish-notifications";
     container.setAttribute("aria-live", "polite");
+
     document.body.appendChild(container);
   }
 
   function showNotification(icon, heading, title, rewards) {
     const container = document.getElementById("squishlish-notifications");
+
     if (!container) return;
 
     const toast = document.createElement("div");
@@ -457,7 +513,12 @@
     close.textContent = "×";
     close.setAttribute("aria-label", "Close notification");
 
-    content.append(headingElement, titleElement, rewardsElement);
+    content.append(
+      headingElement,
+      titleElement,
+      rewardsElement
+    );
+
     toast.append(iconElement, content, close);
     container.appendChild(toast);
 
@@ -465,8 +526,10 @@
 
     function remove() {
       if (removed) return;
+
       removed = true;
       toast.classList.add("removing");
+
       setTimeout(() => toast.remove(), 260);
     }
 
@@ -476,8 +539,10 @@
 
   setupNotifications();
 
+  // Achievement notification
   window.addEventListener("squishlish:achievement", event => {
     const item = event.detail;
+
     showNotification(
       item.icon,
       "🏆 ACHIEVEMENT UNLOCKED!",
@@ -486,6 +551,7 @@
     );
   });
 
+  // Level-up notification
   window.addEventListener("squishlish:levelup", event => {
     showNotification(
       "⬆️",
@@ -495,6 +561,7 @@
     );
   });
 
+  // Cosmetic notification
   window.addEventListener("squishlish:cosmetic", event => {
     showNotification(
       event.detail.icon,
@@ -502,6 +569,29 @@
       event.detail.name,
       `${event.detail.rarity} cosmetic unlocked`
     );
+  });
+
+  // Playtime notification
+  window.addEventListener("squishlish:playtime", event => {
+    const reward = event.detail;
+
+    if (reward.type === "xp") {
+      showNotification(
+        "⭐",
+        "PLAYTIME REWARD!",
+        `+${reward.amount} XP earned!`,
+        "Thanks for playing Squishlish!"
+      );
+    }
+
+    if (reward.type === "tokens") {
+      showNotification(
+        "🪙",
+        "PLAYTIME REWARD!",
+        `+${reward.amount} SquishTokens!`,
+        "Your playtime is paying off!"
+      );
+    }
   });
 
   // ==========================================
@@ -522,10 +612,13 @@
     while (progress.xp >= nextLevelXP(progress.level)) {
       progress.xp -= nextLevelXP(progress.level);
       progress.level += 1;
+
       progress.tokens += 50;
 
       window.dispatchEvent(new CustomEvent("squishlish:levelup", {
-        detail: { level: progress.level }
+        detail: {
+          level: progress.level
+        }
       }));
 
       // Every fifth level awards one unowned cosmetic.
@@ -557,9 +650,13 @@
   // ==========================================
 
   function unlockAchievement(id) {
-    const item = ACHIEVEMENTS.find(achievement => achievement.id === id);
+    const item = ACHIEVEMENTS.find(
+      achievement => achievement.id === id
+    );
 
-    if (!item || progress.achievements.includes(id)) return false;
+    if (!item || progress.achievements.includes(id)) {
+      return false;
+    }
 
     // Save the achievement before awarding XP.
     progress.achievements.push(id);
@@ -594,7 +691,9 @@
     if (gameCount >= ALL_GAMES.length) unlockAchievement("legend");
 
     if (categoryCount >= 1) unlockAchievement("category-hopper");
-    if (categoryCount >= ALL_CATEGORIES.length) unlockAchievement("all-rounder");
+    if (categoryCount >= ALL_CATEGORIES.length) {
+      unlockAchievement("all-rounder");
+    }
 
     if (ALL_CATEGORIES.every(category =>
       visitedGameCategories.has(category)
@@ -606,6 +705,139 @@
     if (cosmeticCount >= 3) unlockAchievement("style-starter");
     if (cosmeticCount >= 5) unlockAchievement("wardrobe");
   }
+
+  // ==========================================
+  // PLAYTIME TRACKING
+  // ==========================================
+
+  let lastPlaytimeTick = Date.now();
+
+  let wasPlaytimeActive =
+    document.visibilityState === "visible" &&
+    document.hasFocus();
+
+  let lastPlaytimeSave = Math.floor(
+    progress.playtimeSeconds / PLAYTIME_SETTINGS.saveInterval
+  );
+
+  function isPlaytimeActive() {
+    return (
+      document.visibilityState === "visible" &&
+      document.hasFocus()
+    );
+  }
+
+  // Award rewards based on accumulated active playtime.
+  function processPlaytimeRewards() {
+
+    // XP: every 10 minutes.
+    const xpIntervals = Math.floor(
+      progress.playtimeSeconds / PLAYTIME_SETTINGS.xpInterval
+    );
+
+    while (progress.playtimeXPClaimed < xpIntervals) {
+      progress.playtimeXPClaimed++;
+
+      awardXP(PLAYTIME_SETTINGS.xpReward);
+
+      window.dispatchEvent(new CustomEvent("squishlish:playtime", {
+        detail: {
+          type: "xp",
+          amount: PLAYTIME_SETTINGS.xpReward
+        }
+      }));
+    }
+
+    // SquishTokens: every 15 minutes.
+    const tokenIntervals = Math.floor(
+      progress.playtimeSeconds / PLAYTIME_SETTINGS.tokenInterval
+    );
+
+    while (progress.playtimeSTClaimed < tokenIntervals) {
+      progress.playtimeSTClaimed++;
+
+      progress.tokens += PLAYTIME_SETTINGS.tokenReward;
+
+      save();
+
+      window.dispatchEvent(new CustomEvent("squishlish:playtime", {
+        detail: {
+          type: "tokens",
+          amount: PLAYTIME_SETTINGS.tokenReward
+        }
+      }));
+    }
+  }
+
+  // Record the time since the previous tick.
+  function recordPlaytime() {
+    const now = Date.now();
+    const activeNow = isPlaytimeActive();
+
+    if (wasPlaytimeActive && activeNow) {
+      // Cap the elapsed time to avoid counting long browser pauses.
+      const elapsed = Math.max(
+        0,
+        Math.min((now - lastPlaytimeTick) / 1000, 2)
+      );
+
+      if (elapsed > 0) {
+        progress.playtimeSeconds += elapsed;
+
+        processPlaytimeRewards();
+
+        // Save playtime periodically without refreshing page UI.
+        const currentSaveBucket = Math.floor(
+          progress.playtimeSeconds / PLAYTIME_SETTINGS.saveInterval
+        );
+
+        if (currentSaveBucket > lastPlaytimeSave) {
+          lastPlaytimeSave = currentSaveBucket;
+          save(false);
+        }
+      }
+    }
+
+    wasPlaytimeActive = activeNow;
+    lastPlaytimeTick = now;
+  }
+
+  // Run the playtime clock.
+  setInterval(recordPlaytime, 1000);
+
+  // Pause/resume cleanly when the tab or browser loses focus.
+  document.addEventListener("visibilitychange", () => {
+    recordPlaytime();
+    wasPlaytimeActive = isPlaytimeActive();
+    lastPlaytimeTick = Date.now();
+
+    if (document.visibilityState === "hidden") {
+      save(false);
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    recordPlaytime();
+    wasPlaytimeActive = false;
+    lastPlaytimeTick = Date.now();
+    save(false);
+  });
+
+  window.addEventListener("focus", () => {
+    lastPlaytimeTick = Date.now();
+    wasPlaytimeActive = isPlaytimeActive();
+  });
+
+  // Save the final playtime when leaving or refreshing a page.
+  window.addEventListener("pagehide", () => {
+    recordPlaytime();
+    save(false);
+  });
+
+  window.addEventListener("beforeunload", () => {
+    recordPlaytime();
+    save(false);
+  });
 
   // ==========================================
   // PAGE TRACKING
@@ -666,7 +898,9 @@
   }
 
   function getOwnedCosmetics() {
-    return progress.cosmetics.map(getCosmetic).filter(Boolean);
+    return progress.cosmetics
+      .map(getCosmetic)
+      .filter(Boolean);
   }
 
   function ownsCosmetic(id) {
@@ -681,17 +915,26 @@
     const cosmetic = getCosmetic(id);
 
     if (!cosmetic) {
-      return { success: false, message: "Cosmetic not found." };
+      return {
+        success: false,
+        message: "Cosmetic not found."
+      };
     }
 
     if (ownsCosmetic(id)) {
-      return { success: false, message: "You already own this cosmetic!" };
+      return {
+        success: false,
+        message: "You already own this cosmetic!"
+      };
     }
 
     const price = COSMETIC_PRICES[id];
 
     if (progress.tokens < price) {
-      return { success: false, message: "Not enough SquishTokens!" };
+      return {
+        success: false,
+        message: "Not enough SquishTokens!"
+      };
     }
 
     progress.tokens -= price;
@@ -715,11 +958,17 @@
     const pack = PACKS[packId];
 
     if (!pack) {
-      return { success: false, message: "Booster pack not found." };
+      return {
+        success: false,
+        message: "Booster pack not found."
+      };
     }
 
     if (progress.tokens < pack.price) {
-      return { success: false, message: "Not enough SquishTokens!" };
+      return {
+        success: false,
+        message: "Not enough SquishTokens!"
+      };
     }
 
     const available = COSMETICS.filter(item => {
@@ -768,14 +1017,21 @@
     const cosmetic = getCosmetic(id);
 
     if (!cosmetic) {
-      return { success: false, message: "Cosmetic not found." };
+      return {
+        success: false,
+        message: "Cosmetic not found."
+      };
     }
 
     if (!ownsCosmetic(id)) {
-      return { success: false, message: "You do not own this cosmetic!" };
+      return {
+        success: false,
+        message: "You do not own this cosmetic!"
+      };
     }
 
     progress.equipped[cosmetic.slot] = id;
+
     save();
 
     return {
@@ -787,13 +1043,20 @@
 
   function unequipCosmetic(slot) {
     if (!Object.prototype.hasOwnProperty.call(progress.equipped, slot)) {
-      return { success: false, message: "Invalid cosmetic slot." };
+      return {
+        success: false,
+        message: "Invalid cosmetic slot."
+      };
     }
 
     progress.equipped[slot] = null;
+
     save();
 
-    return { success: true, message: "Cosmetic unequipped!" };
+    return {
+      success: true,
+      message: "Cosmetic unequipped!"
+    };
   }
 
   // ==========================================
@@ -801,6 +1064,7 @@
   // ==========================================
 
   window.Squishlish = {
+
     // Player data
     getProgress: () => progress,
 
@@ -808,7 +1072,6 @@
     getAchievements: () => ACHIEVEMENTS,
     achievements: ACHIEVEMENTS,
 
-    // Compatibility with achievements.html
     get unlockedAchievements() {
       return progress.achievements;
     },
@@ -837,6 +1100,20 @@
     // Booster packs
     getPacks: () => PACKS,
     openPack,
+
+    // Playtime information
+    getPlaytime: () => ({
+      totalSeconds: progress.playtimeSeconds,
+      totalMinutes: Math.floor(progress.playtimeSeconds / 60),
+      xpClaimed: progress.playtimeXPClaimed,
+      tokensClaimed: progress.playtimeSTClaimed,
+      nextXPReward:
+        PLAYTIME_SETTINGS.xpInterval -
+        (progress.playtimeSeconds % PLAYTIME_SETTINGS.xpInterval),
+      nextTokenReward:
+        PLAYTIME_SETTINGS.tokenInterval -
+        (progress.playtimeSeconds % PLAYTIME_SETTINGS.tokenInterval)
+    }),
 
     // Useful constants
     allGames: ALL_GAMES,
