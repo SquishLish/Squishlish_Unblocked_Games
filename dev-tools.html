@@ -196,10 +196,6 @@
       margin-top: 12px;
     }
 
-    .success {
-      color: var(--green);
-    }
-
     .dashboard-header {
       display: flex;
       justify-content: space-between;
@@ -257,12 +253,6 @@
       margin-bottom: 20px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-    }
-
     .button-row {
       display: flex;
       flex-wrap: wrap;
@@ -295,7 +285,7 @@
       border-radius: 10px;
       padding: 15px 19px;
       box-shadow: 0 8px 30px #0007;
-      z-index: 20;
+      z-index: 30;
       opacity: 0;
       transform: translateY(15px);
       pointer-events: none;
@@ -311,6 +301,34 @@
       border-left-color: var(--red);
     }
 
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #000a;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 15px 50px #0008;
+    }
+
+    .modal-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 14px;
+    }
+
     .footer {
       text-align: center;
       color: var(--muted);
@@ -320,10 +338,6 @@
 
     @media (max-width: 650px) {
       .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .form-grid {
         grid-template-columns: 1fr;
       }
 
@@ -354,7 +368,7 @@
 
       <form id="loginForm">
         <div class="field">
-          <label for="passwordInput">DEVELOPER PASSWORD</label>
+          <label for="passwordInput">GyMnAsIuM2A</label>
           <input
             id="passwordInput"
             type="password"
@@ -369,12 +383,11 @@
         </button>
       </form>
 
-      <div id="loginError" class="error"></div>
+      <div id="loginError" class="error" aria-live="polite"></div>
 
       <div class="warning">
         <strong>Security notice:</strong> This password screen is a
-        client-side deterrent. It does not prevent someone from inspecting
-        or modifying the website's JavaScript.
+        client-side deterrent. It does not provide server-side protection.
       </div>
     </div>
   </main>
@@ -472,8 +485,8 @@
     <section class="section">
       <h2>🏆 Achievement Manager</h2>
       <p class="section-description">
-        Unlock achievements to test how they appear on the achievements page.
-        Manual unlocks here do not grant their normal rewards.
+        Manually unlock or remove achievements for testing.
+        Manual unlocks do not grant the normal XP or token rewards.
       </p>
 
       <div class="field">
@@ -498,7 +511,8 @@
     <section class="section danger-zone">
       <h2>⚠️ Danger Zone</h2>
       <p class="section-description">
-        These actions can permanently change or erase your local progress.
+        Resetting progress removes your local XP, tokens, cosmetics,
+        achievements and playtime.
       </p>
 
       <button class="btn btn-red" id="resetProgress">
@@ -507,484 +521,486 @@
     </section>
 
     <div class="warning">
-      <strong>Remember:</strong> Your Squishlish progress is currently stored
-      in this browser using localStorage. Changes here affect this browser,
-      not your friend's account or another device.
+      <strong>Remember:</strong> Progress is stored in this browser.
+      Developer changes affect this browser's saved progress, not another
+      player's account or another device.
     </div>
 
   </main>
 
-  <div id="notice" class="notice"></div>
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmModal" class="modal hidden" role="dialog"
+       aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage">Please confirm this action.</p>
+
+      <div class="button-row">
+        <button class="btn btn-grey" id="cancelConfirm">
+          Cancel
+        </button>
+
+        <button class="btn btn-red" id="acceptConfirm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notice" class="notice" aria-live="polite"></div>
 
   <footer class="footer">
-    SQUISHLISH DEVELOPER TOOLS · PRIVATE TESTING AREA
+    SQUISHLISH DEVELOPER TOOLS · TESTING AREA
   </footer>
 
-  <!-- Load the existing progression system -->
+  <!-- IMPORTANT: progress.js must load before this page's script -->
   <script src="progress.js"></script>
 
   <script>
-    /* =========================================
-       DEVELOPER SETTINGS
-       ========================================= */
+    (() => {
+      "use strict";
 
-    // CHANGE THIS BEFORE UPLOADING TO GITHUB.
-    // This is a client-side password, not secure server authentication.
-    const DEV_PASSWORD = "GyMnAsIuM2A";
+      // =========================================
+      // DEVELOPER SETTINGS
+      // =========================================
 
-    const STORAGE_KEY = "squishlishProgress";
-    const AUTH_KEY = "squishlishDevSession";
-    const ATTEMPT_KEY = "squishlishDevAttempts";
-    const LOCK_KEY = "squishlishDevLockUntil";
+      // Replace this with your own password.
+      // Password comparison is case-sensitive.
+      // This is NOT secure server-side authentication.
+      const DEV_PASSWORD = "REPLACE-WITH-YOUR-OWN-PASSWORD";
 
-    const MAX_ATTEMPTS = 5;
-    const LOCKOUT_MINUTES = 5;
+      const AUTH_KEY = "squishlishDevSession";
+      const ATTEMPT_KEY = "squishlishDevAttempts";
+      const LOCK_KEY = "squishlishDevLockUntil";
 
-    /* =========================================
-       ELEMENTS
-       ========================================= */
+      const MAX_ATTEMPTS = 5;
+      const LOCKOUT_MINUTES = 5;
 
-    const loginScreen = document.getElementById("loginScreen");
-    const dashboard = document.getElementById("dashboard");
-    const loginForm = document.getElementById("loginForm");
-    const passwordInput = document.getElementById("passwordInput");
-    const loginError = document.getElementById("loginError");
-    const notice = document.getElementById("notice");
+      // =========================================
+      // ELEMENTS
+      // =========================================
 
-    /* =========================================
-       NOTIFICATIONS
-       ========================================= */
+      const loginScreen = document.getElementById("loginScreen");
+      const dashboard = document.getElementById("dashboard");
+      const loginForm = document.getElementById("loginForm");
+      const passwordInput = document.getElementById("passwordInput");
+      const loginError = document.getElementById("loginError");
+      const notice = document.getElementById("notice");
 
-    function showNotice(message, bad = false) {
-      notice.textContent = message;
-      notice.classList.toggle("bad", bad);
-      notice.classList.add("show");
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmTitle = document.getElementById("confirmTitle");
+      const confirmMessage = document.getElementById("confirmMessage");
+      const acceptConfirm = document.getElementById("acceptConfirm");
+      const cancelConfirm = document.getElementById("cancelConfirm");
 
-      clearTimeout(showNotice.timer);
+      let pendingConfirmation = null;
 
-      showNotice.timer = setTimeout(() => {
-        notice.classList.remove("show");
-      }, 3000);
-    }
+      // =========================================
+      // NOTIFICATIONS
+      // =========================================
 
-    /* =========================================
-       LOGIN SYSTEM
-       ========================================= */
+      function showNotice(message, bad = false) {
+        notice.textContent = message;
+        notice.classList.toggle("bad", bad);
+        notice.classList.add("show");
 
-    function showLogin() {
-      loginScreen.classList.remove("hidden");
-      dashboard.classList.add("hidden");
-      passwordInput.value = "";
-    }
+        clearTimeout(showNotice.timer);
 
-    function showDashboard() {
-      loginScreen.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-
-      refreshDashboard();
-    }
-
-    function isLockedOut() {
-      const lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
-      return Date.now() < lockUntil;
-    }
-
-    function updateLockoutMessage() {
-      const lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
-      const seconds = Math.ceil((lockUntil - Date.now()) / 1000);
-
-      if (seconds > 0) {
-        loginError.textContent =
-          "Too many attempts. Try again in " + seconds + " seconds.";
-        return true;
+        showNotice.timer = setTimeout(() => {
+          notice.classList.remove("show");
+        }, 3000);
       }
 
-      return false;
-    }
+      // =========================================
+      // CONFIRMATION MODAL
+      // =========================================
 
-    loginForm.addEventListener("submit", function(event) {
-      event.preventDefault();
+      function askConfirmation(title, message, callback) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        pendingConfirmation = callback;
+        confirmModal.classList.remove("hidden");
+      }
+
+      function closeConfirmation() {
+        confirmModal.classList.add("hidden");
+        pendingConfirmation = null;
+      }
+
+      acceptConfirm.addEventListener("click", () => {
+        const callback = pendingConfirmation;
+        closeConfirmation();
+
+        if (typeof callback === "function") {
+          callback();
+        }
+      });
+
+      cancelConfirm.addEventListener("click", closeConfirmation);
+
+      confirmModal.addEventListener("click", event => {
+        if (event.target === confirmModal) {
+          closeConfirmation();
+        }
+      });
+
+      // =========================================
+      // LOGIN SYSTEM
+      // =========================================
+
+      function showLogin() {
+        loginScreen.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        passwordInput.value = "";
+      }
+
+      function showDashboard() {
+        loginScreen.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+        refreshDashboard();
+      }
+
+      function isLockedOut() {
+        const lockUntil = Number(
+          localStorage.getItem(LOCK_KEY) || 0
+        );
+
+        return Date.now() < lockUntil;
+      }
+
+      function updateLockoutMessage() {
+        const lockUntil = Number(
+          localStorage.getItem(LOCK_KEY) || 0
+        );
+
+        const seconds = Math.ceil(
+          (lockUntil - Date.now()) / 1000
+        );
+
+        if (seconds > 0) {
+          loginError.textContent =
+            "Too many attempts. Try again in " + seconds + " seconds.";
+
+          return true;
+        }
+
+        return false;
+      }
+
+      loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (isLockedOut()) {
+          updateLockoutMessage();
+          return;
+        }
+
+        const enteredPassword = passwordInput.value;
+
+        // Exact comparison means the password IS case-sensitive.
+        if (enteredPassword === DEV_PASSWORD) {
+          localStorage.removeItem(ATTEMPT_KEY);
+          localStorage.removeItem(LOCK_KEY);
+
+          sessionStorage.setItem(AUTH_KEY, "true");
+
+          loginError.textContent = "";
+          showDashboard();
+          showNotice("Developer access granted!");
+        } else {
+          let attempts = Number(
+            localStorage.getItem(ATTEMPT_KEY) || 0
+          );
+
+          attempts++;
+          localStorage.setItem(ATTEMPT_KEY, String(attempts));
+
+          if (attempts >= MAX_ATTEMPTS) {
+            const lockUntil =
+              Date.now() + LOCKOUT_MINUTES * 60 * 1000;
+
+            localStorage.setItem(LOCK_KEY, String(lockUntil));
+            updateLockoutMessage();
+          } else {
+            loginError.textContent =
+              "Incorrect password. " +
+              (MAX_ATTEMPTS - attempts) +
+              " attempts remaining.";
+          }
+
+          passwordInput.value = "";
+        }
+      });
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        showLogin();
+        showNotice("Developer dashboard locked.");
+      });
+
+      // =========================================
+      // PROGRESSION API
+      // =========================================
+
+      function getDevAPI() {
+        if (
+          !window.Squishlish ||
+          !window.Squishlish.devTools
+        ) {
+          showNotice(
+            "Developer API unavailable. Check that progress.js loaded correctly.",
+            true
+          );
+
+          return null;
+        }
+
+        return window.Squishlish.devTools;
+      }
+
+      function getLiveProgress() {
+        if (
+          !window.Squishlish ||
+          typeof window.Squishlish.getProgress !== "function"
+        ) {
+          return null;
+        }
+
+        return window.Squishlish.getProgress();
+      }
+
+      function runDevAction(action, ...args) {
+        const api = getDevAPI();
+        if (!api) return;
+
+        const result = api[action](...args);
+
+        if (!result || !result.success) {
+          showNotice(
+            result?.message || "The action could not be completed.",
+            true
+          );
+
+          return;
+        }
+
+        refreshDashboard();
+        showNotice(result.message || "Progress updated!");
+      }
+
+      // =========================================
+      // DASHBOARD REFRESH
+      // =========================================
+
+      function refreshDashboard() {
+        const data = getLiveProgress();
+
+        if (!data) {
+          showNotice("Could not load progression data.", true);
+          return;
+        }
+
+        document.getElementById("tokenBalance").textContent =
+          Math.floor(Number(data.tokens) || 0).toLocaleString() + " ST";
+
+        document.getElementById("levelValue").textContent =
+          Number(data.level) || 1;
+
+        document.getElementById("cosmeticCount").textContent =
+          Array.isArray(data.cosmetics) ? data.cosmetics.length : 0;
+
+        loadCosmeticOptions();
+        loadAchievementOptions();
+      }
+
+      // =========================================
+      // TOKEN MANAGER
+      // =========================================
+
+      function getTokenAmount() {
+        const field = document.getElementById("tokenAmount");
+        const amount = Number(field.value);
+
+        if (
+          field.value.trim() === "" ||
+          !Number.isSafeInteger(amount) ||
+          amount < 0
+        ) {
+          showNotice("Enter a valid whole number of tokens.", true);
+          return null;
+        }
+
+        return amount;
+      }
+
+      document.getElementById("addTokens").addEventListener("click", () => {
+        const amount = getTokenAmount();
+        if (amount === null) return;
+
+        runDevAction("adjustTokens", amount);
+      });
+
+      document.getElementById("removeTokens").addEventListener("click", () => {
+        const amount = getTokenAmount();
+        if (amount === null) return;
+
+        runDevAction("adjustTokens", -amount);
+      });
+
+      document.getElementById("setTokens").addEventListener("click", () => {
+        const amount = getTokenAmount();
+        if (amount === null) return;
+
+        runDevAction("setTokens", amount);
+      });
+
+      // =========================================
+      // COSMETIC MANAGER
+      // =========================================
+
+      function loadCosmeticOptions() {
+        const select = document.getElementById("cosmeticSelect");
+
+        const cosmetics =
+          window.Squishlish?.getCosmetics?.() || [];
+
+        const previousValue = select.value;
+
+        select.innerHTML =
+          '<option value="">Choose a cosmetic...</option>';
+
+        cosmetics.forEach(item => {
+          const option = document.createElement("option");
+
+          option.value = item.id;
+          option.textContent =
+            (item.icon || "🎨") + " " + item.name +
+            " (" + (item.rarity || "Unknown") + ")";
+
+          select.appendChild(option);
+        });
+
+        if (cosmetics.some(item => item.id === previousValue)) {
+          select.value = previousValue;
+        }
+      }
+
+      document.getElementById("unlockCosmetic").addEventListener("click", () => {
+        const id = document.getElementById("cosmeticSelect").value;
+
+        if (!id) {
+          showNotice("Choose a cosmetic first.", true);
+          return;
+        }
+
+        runDevAction("unlockCosmetic", id);
+      });
+
+      document.getElementById("removeCosmetic").addEventListener("click", () => {
+        const id = document.getElementById("cosmeticSelect").value;
+
+        if (!id) {
+          showNotice("Choose a cosmetic first.", true);
+          return;
+        }
+
+        runDevAction("removeCosmetic", id);
+      });
+
+      // =========================================
+      // ACHIEVEMENT MANAGER
+      // =========================================
+
+      function loadAchievementOptions() {
+        const select = document.getElementById("achievementSelect");
+
+        const achievements =
+          window.Squishlish?.getAchievements?.() || [];
+
+        const previousValue = select.value;
+
+        select.innerHTML =
+          '<option value="">Choose an achievement...</option>';
+
+        achievements.forEach(item => {
+          const option = document.createElement("option");
+
+          option.value = item.id;
+          option.textContent = "🏆 " + item.title;
+
+          select.appendChild(option);
+        });
+
+        if (achievements.some(item => item.id === previousValue)) {
+          select.value = previousValue;
+        }
+      }
+
+      document.getElementById("unlockAchievement").addEventListener("click", () => {
+        const id = document.getElementById("achievementSelect").value;
+
+        if (!id) {
+          showNotice("Choose an achievement first.", true);
+          return;
+        }
+
+        runDevAction("setAchievement", id, true);
+      });
+
+      document.getElementById("removeAchievement").addEventListener("click", () => {
+        const id = document.getElementById("achievementSelect").value;
+
+        if (!id) {
+          showNotice("Choose an achievement first.", true);
+          return;
+        }
+
+        runDevAction("setAchievement", id, false);
+      });
+
+      // =========================================
+      // RESET PROGRESS
+      // =========================================
+
+      document.getElementById("resetProgress").addEventListener("click", () => {
+        askConfirmation(
+          "Reset all progress?",
+          "This will erase your local XP, level, tokens, achievements, cosmetics and playtime. This cannot be undone.",
+          () => runDevAction("resetProgress")
+        );
+      });
+
+      // =========================================
+      // LIVE UPDATES
+      // =========================================
+
+      window.addEventListener("squishlish:update", () => {
+        if (!dashboard.classList.contains("hidden")) {
+          refreshDashboard();
+        }
+      });
+
+      // =========================================
+      // INITIALISATION
+      // =========================================
+
+      if (DEV_PASSWORD === "REPLACE-WITH-YOUR-OWN-PASSWORD") {
+        console.warn(
+          "Squishlish Developer Tools: Remember to change DEV_PASSWORD."
+        );
+      }
+
+      if (sessionStorage.getItem(AUTH_KEY) === "true") {
+        showDashboard();
+      } else {
+        showLogin();
+      }
 
       if (isLockedOut()) {
         updateLockoutMessage();
-        return;
       }
 
-      const enteredPassword = passwordInput.value;
-
-      if (enteredPassword === DEV_PASSWORD) {
-        localStorage.removeItem(ATTEMPT_KEY);
-        localStorage.removeItem(LOCK_KEY);
-
-        sessionStorage.setItem(AUTH_KEY, "true");
-
-        loginError.textContent = "";
-        showDashboard();
-        showNotice("Developer access granted!");
-      } else {
-        let attempts = Number(localStorage.getItem(ATTEMPT_KEY) || 0);
-        attempts++;
-
-        localStorage.setItem(ATTEMPT_KEY, String(attempts));
-
-        if (attempts >= MAX_ATTEMPTS) {
-          const lockUntil =
-            Date.now() + LOCKOUT_MINUTES * 60 * 1000;
-
-          localStorage.setItem(LOCK_KEY, String(lockUntil));
-          updateLockoutMessage();
-        } else {
-          loginError.textContent =
-            "Incorrect password. " +
-            (MAX_ATTEMPTS - attempts) +
-            " attempts remaining.";
-        }
-
-        passwordInput.value = "";
-      }
-    });
-
-    document.getElementById("logoutButton").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      showLogin();
-      showNotice("Developer dashboard locked.");
-    });
-
-    /* =========================================
-       PROGRESS DATA
-       ========================================= */
-
-    function getStoredProgress() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-
-        if (!saved) {
-          throw new Error("No saved progress found.");
-        }
-
-        const data = JSON.parse(saved);
-
-        if (!data || typeof data !== "object") {
-          throw new Error("Invalid progress data.");
-        }
-
-        return data;
-      } catch (error) {
-        console.error("Could not read Squishlish progress:", error);
-        return null;
-      }
-    }
-
-    function saveStoredProgress(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-
-        // Notify any other open Squishlish tabs.
-        window.dispatchEvent(new StorageEvent("storage", {
-          key: STORAGE_KEY,
-          newValue: JSON.stringify(data),
-          storageArea: localStorage
-        }));
-
-        refreshDashboard();
-        showNotice("Progress successfully updated!");
-
-        return true;
-      } catch (error) {
-        console.error("Could not save progress:", error);
-        showNotice("Could not save progress.", true);
-        return false;
-      }
-    }
-
-    function requireProgress() {
-      const data = getStoredProgress();
-
-      if (!data) {
-        showNotice("Progress data could not be loaded.", true);
-        return null;
-      }
-
-      if (!Array.isArray(data.cosmetics)) data.cosmetics = [];
-      if (!Array.isArray(data.achievements)) data.achievements = [];
-
-      if (!Number.isFinite(Number(data.tokens))) data.tokens = 0;
-      if (!Number.isFinite(Number(data.level))) data.level = 1;
-
-      return data;
-    }
-
-    /* =========================================
-       DASHBOARD REFRESH
-       ========================================= */
-
-    function refreshDashboard() {
-      const data = getStoredProgress();
-
-      if (!data) return;
-
-      document.getElementById("tokenBalance").textContent =
-        Math.floor(Number(data.tokens) || 0).toLocaleString() + " ST";
-
-      document.getElementById("levelValue").textContent =
-        Number(data.level) || 1;
-
-      document.getElementById("cosmeticCount").textContent =
-        Array.isArray(data.cosmetics) ? data.cosmetics.length : 0;
-
-      loadCosmeticOptions();
-      loadAchievementOptions();
-    }
-
-    /* =========================================
-       TOKEN MANAGER
-       ========================================= */
-
-    function getTokenAmount() {
-      const amount = Number(
-        document.getElementById("tokenAmount").value
-      );
-
-      if (!Number.isSafeInteger(amount) || amount < 0) {
-        showNotice("Enter a valid whole number of tokens.", true);
-        return null;
-      }
-
-      return amount;
-    }
-
-    document.getElementById("addTokens").addEventListener("click", () => {
-      const amount = getTokenAmount();
-      if (amount === null) return;
-
-      const data = requireProgress();
-      if (!data) return;
-
-      data.tokens = Math.max(0, Number(data.tokens) || 0) + amount;
-
-      saveStoredProgress(data);
-    });
-
-    document.getElementById("removeTokens").addEventListener("click", () => {
-      const amount = getTokenAmount();
-      if (amount === null) return;
-
-      const data = requireProgress();
-      if (!data) return;
-
-      data.tokens = Math.max(
-        0,
-        (Number(data.tokens) || 0) - amount
-      );
-
-      saveStoredProgress(data);
-    });
-
-    document.getElementById("setTokens").addEventListener("click", () => {
-      const amount = getTokenAmount();
-      if (amount === null) return;
-
-      const data = requireProgress();
-      if (!data) return;
-
-      data.tokens = amount;
-
-      saveStoredProgress(data);
-    });
-
-    /* =========================================
-       COSMETIC MANAGER
-       ========================================= */
-
-    function getCosmetics() {
-      if (
-        !window.Squishlish ||
-        typeof window.Squishlish.getCosmetics !== "function"
-      ) {
-        return [];
-      }
-
-      return window.Squishlish.getCosmetics() || [];
-    }
-
-    function loadCosmeticOptions() {
-      const select = document.getElementById("cosmeticSelect");
-      const cosmetics = getCosmetics();
-      const previousValue = select.value;
-
-      select.innerHTML = '<option value="">Choose a cosmetic...</option>';
-
-      cosmetics.forEach(item => {
-        const option = document.createElement("option");
-        option.value = item.id;
-        option.textContent =
-          (item.icon || "🎨") + " " + item.name +
-          " (" + (item.rarity || "Unknown") + ")";
-
-        select.appendChild(option);
-      });
-
-      if (cosmetics.some(item => item.id === previousValue)) {
-        select.value = previousValue;
-      }
-    }
-
-    document.getElementById("unlockCosmetic").addEventListener("click", () => {
-      const id = document.getElementById("cosmeticSelect").value;
-
-      if (!id) {
-        showNotice("Choose a cosmetic first.", true);
-        return;
-      }
-
-      const data = requireProgress();
-      if (!data) return;
-
-      if (data.cosmetics.includes(id)) {
-        showNotice("You already own this cosmetic.", true);
-        return;
-      }
-
-      data.cosmetics.push(id);
-      saveStoredProgress(data);
-    });
-
-    document.getElementById("removeCosmetic").addEventListener("click", () => {
-      const id = document.getElementById("cosmeticSelect").value;
-
-      if (!id) {
-        showNotice("Choose a cosmetic first.", true);
-        return;
-      }
-
-      const data = requireProgress();
-      if (!data) return;
-
-      data.cosmetics = data.cosmetics.filter(item => item !== id);
-
-      if (data.equipped) {
-        for (const slot of Object.keys(data.equipped)) {
-          const cosmetic = getCosmetics().find(item => item.id === id);
-
-          if (cosmetic && data.equipped[slot] === id) {
-            data.equipped[slot] = null;
-          }
-        }
-      }
-
-      saveStoredProgress(data);
-    });
-
-    /* =========================================
-       ACHIEVEMENT MANAGER
-       ========================================= */
-
-    function getAchievements() {
-      if (
-        !window.Squishlish ||
-        typeof window.Squishlish.getAchievements !== "function"
-      ) {
-        return [];
-      }
-
-      return window.Squishlish.getAchievements() || [];
-    }
-
-    function loadAchievementOptions() {
-      const select = document.getElementById("achievementSelect");
-      const achievements = getAchievements();
-      const previousValue = select.value;
-
-      select.innerHTML =
-        '<option value="">Choose an achievement...</option>';
-
-      achievements.forEach(item => {
-        const option = document.createElement("option");
-        option.value = item.id;
-        option.textContent = "🏆 " + item.name;
-        select.appendChild(option);
-      });
-
-      if (achievements.some(item => item.id === previousValue)) {
-        select.value = previousValue;
-      }
-    }
-
-    document.getElementById("unlockAchievement").addEventListener("click", () => {
-      const id = document.getElementById("achievementSelect").value;
-
-      if (!id) {
-        showNotice("Choose an achievement first.", true);
-        return;
-      }
-
-      const data = requireProgress();
-      if (!data) return;
-
-      if (data.achievements.includes(id)) {
-        showNotice("This achievement is already unlocked.", true);
-        return;
-      }
-
-      data.achievements.push(id);
-      saveStoredProgress(data);
-    });
-
-    document.getElementById("removeAchievement").addEventListener("click", () => {
-      const id = document.getElementById("achievementSelect").value;
-
-      if (!id) {
-        showNotice("Choose an achievement first.", true);
-        return;
-      }
-
-      const data = requireProgress();
-      if (!data) return;
-
-      data.achievements =
-        data.achievements.filter(item => item !== id);
-
-      saveStoredProgress(data);
-    });
-
-    /* =========================================
-       RESET PROGRESS
-       ========================================= */
-
-    document.getElementById("resetProgress").addEventListener("click", () => {
-      const confirmation = prompt(
-        'This will erase your local Squishlish progress.\n\n' +
-        'Type RESET to confirm.'
-      );
-
-      if (confirmation !== "RESET") {
-        showNotice("Progress reset cancelled.", true);
-        return;
-      }
-
-      localStorage.removeItem(STORAGE_KEY);
-
-      showNotice("Progress reset. Reloading...");
-
-      setTimeout(() => {
-        location.reload();
-      }, 700);
-    });
-
-    /* =========================================
-       INITIALISATION
-       ========================================= */
-
-    if (sessionStorage.getItem(AUTH_KEY) === "true") {
-      showDashboard();
-    } else {
-      showLogin();
-    }
-
-    if (isLockedOut()) {
-      updateLockoutMessage();
-    }
-
+    })();
   </script>
 
 </body>
