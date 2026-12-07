@@ -96,7 +96,7 @@
         .avatar {
             width: 190px;
             height: 190px;
-            margin: 10px auto 18px;
+            margin: 25px auto 18px;
             border-radius: 50%;
             background: linear-gradient(145deg, #39315f, #19182e);
             border: 3px solid var(--purple);
@@ -113,33 +113,167 @@
             z-index: 2;
         }
 
-        .avatar-hat,
-        .avatar-glasses {
+        /* HATS AND HEADWEAR */
+
+        .avatar-hat {
             position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 125px;
+            height: 115px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             z-index: 3;
-            font-size: 42px;
             pointer-events: none;
         }
 
-        .avatar-hat {
-            top: 12px;
+        .avatar-hat img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
-        .avatar-glasses {
-            top: 76px;
+        /* WINGS */
+
+        .avatar-hat.cosmetic-dragon-wings {
+            width: 210px;
+            height: 160px;
+            top: 10px;
+            z-index: 1;
         }
+
+        .avatar-hat.cosmetic-dragon-wings img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* GLASSES */
+
+        .avatar-glasses {
+            position: absolute;
+            z-index: 4;
+            font-size: 42px;
+            top: 76px;
+            pointer-events: none;
+        }
+
+        /* EFFECTS */
 
         .avatar-effect {
             position: absolute;
-            inset: -9px;
-            border: 4px solid transparent;
+            inset: -12px;
             border-radius: 50%;
             pointer-events: none;
+            z-index: 1;
+            opacity: 0;
         }
 
         .avatar-effect.active {
-            border-color: var(--purple);
-            box-shadow: 0 0 25px var(--purple);
+            opacity: 1;
+        }
+
+        /* DIAMOND AURA */
+
+        .effect-diamond-aura::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border: 5px dashed #67e8f9;
+            border-radius: 50%;
+            box-shadow:
+                0 0 12px #67e8f9,
+                0 0 28px #38bdf8,
+                inset 0 0 15px #67e8f9;
+            animation: diamondSpin 7s linear infinite;
+        }
+
+        .effect-diamond-aura::after {
+            content: "✦  ✧  ✦  ✧";
+            position: absolute;
+            top: -22px;
+            left: 12px;
+            color: #a5f3fc;
+            font-size: 23px;
+            letter-spacing: 12px;
+            text-shadow: 0 0 12px #67e8f9;
+            animation: diamondSparkle 1.5s ease-in-out infinite alternate;
+        }
+
+        /* LIGHTNING AURA */
+
+        .effect-lightning-aura::before {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border: 4px solid #a78bfa;
+            border-radius: 50%;
+            box-shadow:
+                0 0 10px #a78bfa,
+                0 0 25px #8b5cf6,
+                0 0 45px #7c3aed;
+            animation: lightningPulse 1s ease-in-out infinite alternate;
+        }
+
+        .effect-lightning-aura::after {
+            content: "ϟ";
+            position: absolute;
+            top: -23px;
+            right: -12px;
+            font-size: 55px;
+            font-weight: bold;
+            color: #e9d5ff;
+            text-shadow:
+                0 0 8px white,
+                0 0 18px #a78bfa,
+                0 0 30px #7c3aed;
+            animation: lightningFlash 1.2s steps(2) infinite;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes diamondSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes diamondSparkle {
+            from {
+                opacity: 0.4;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes lightningPulse {
+            from {
+                opacity: 0.55;
+                transform: scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes lightningFlash {
+            0%, 40%, 100% {
+                opacity: 0.35;
+            }
+            45%, 55% {
+                opacity: 1;
+            }
+            60% {
+                opacity: 0.5;
+            }
         }
 
         .avatar-name {
@@ -153,7 +287,7 @@
             margin-top: 6px;
         }
 
-        /* STATS */
+        /* PLAYER STATISTICS */
 
         .stats-panel h2,
         .section-title {
@@ -356,17 +490,7 @@
             grid-column: 1 / -1;
         }
 
-        .slot-heading {
-            color: var(--purple);
-            font-size: 17px;
-            margin: 25px 0 12px;
-        }
-
-        .slot-heading:first-child {
-            margin-top: 0;
-        }
-
-        /* NOTIFICATION */
+        /* NOTIFICATIONS */
 
         .profile-message {
             position: fixed;
@@ -464,10 +588,15 @@
             <h2>Your Avatar</h2>
 
             <div class="avatar">
+
                 <div class="avatar-effect" id="avatarEffect"></div>
+
                 <div class="avatar-character">🧑</div>
+
                 <div class="avatar-hat" id="avatarHat"></div>
+
                 <div class="avatar-glasses" id="avatarGlasses"></div>
+
             </div>
 
             <div class="avatar-name">Squishlish Player</div>
@@ -475,6 +604,7 @@
         </div>
 
         <div class="panel stats-panel">
+
             <h2>📊 Player Statistics</h2>
 
             <div class="stat-grid">
@@ -502,6 +632,7 @@
             </div>
 
             <div class="xp-section">
+
                 <div class="xp-label">
                     <span>Level progress</span>
                     <span id="xpText">0 / 100 XP</span>
@@ -510,18 +641,21 @@
                 <div class="xp-bar">
                     <div class="xp-fill" id="xpFill"></div>
                 </div>
+
             </div>
+
         </div>
 
     </div>
 
-    <!-- EQUIPMENT SLOTS -->
+    <!-- EQUIPMENT -->
 
     <div class="panel equipment-panel">
 
         <h2 class="section-title">🛡️ Avatar Equipment</h2>
+
         <p class="section-description">
-            Choose an equipment slot to see the cosmetics you own.
+            Choose an equipment slot to see your cosmetics.
             Equip your favourite items to customise your avatar!
         </p>
 
@@ -549,7 +683,7 @@
 
     </div>
 
-    <!-- COSMETIC INVENTORY -->
+    <!-- INVENTORY -->
 
     <div class="panel inventory-panel">
 
@@ -570,17 +704,40 @@
 
 <div class="profile-message" id="profileMessage"></div>
 
-<!-- LOAD PROGRESSION SYSTEM -->
+<!-- PROGRESSION SYSTEM -->
 <script src="progress.js"></script>
 
 <script>
+
+    // =====================================
+    // COSMETIC CONFIGURATION
+    // =====================================
+
     const slotNames = {
         hat: "Head",
         glasses: "Face",
         effect: "Effect"
     };
 
+    const cosmeticImages = {
+        "blue-cap": "images/cosmetics/blue-cap.png",
+        "red-bow": "images/cosmetics/red-bow.png",
+        "headphones": "images/cosmetics/headphones.png",
+        "golden-shades": "images/cosmetics/golden-shades.png",
+        "golden-crown": "images/cosmetics/golden-crown.png",
+        "wizard-hat": "images/cosmetics/wizard-hat.png",
+        "diamond-aura": null,
+        "lightning-aura": null,
+        "dragon-wings": "images/cosmetics/dragon-wings.png",
+        "galaxy-crown": "images/cosmetics/galaxy-crown.png"
+    };
+
     let selectedSlot = "hat";
+
+
+    // =====================================
+    // PROGRESS DATA
+    // =====================================
 
     function getProgress() {
         return Squishlish.getProgress();
@@ -600,7 +757,6 @@
 
         if (!item) return null;
 
-        // Supports either an ID or a cosmetic object.
         return typeof item === "string" ? item : item.id;
     }
 
@@ -609,7 +765,13 @@
         return id ? getCosmetic(id) : null;
     }
 
+
+    // =====================================
+    // NOTIFICATIONS
+    // =====================================
+
     function showMessage(message) {
+
         const box = document.getElementById("profileMessage");
 
         box.textContent = message;
@@ -620,9 +782,16 @@
         window.profileMessageTimeout = setTimeout(() => {
             box.classList.remove("show");
         }, 2500);
+
     }
 
+
+    // =====================================
+    // PLAYER STATISTICS
+    // =====================================
+
     function updateStats() {
+
         const data = getProgress();
 
         const level = data.level || 1;
@@ -630,6 +799,7 @@
         const tokens = data.tokens || 0;
 
         const requiredXP = Squishlish.nextLevelXP(level);
+
         const percentage = requiredXP > 0
             ? Math.min((xp / requiredXP) * 100, 100)
             : 0;
@@ -652,62 +822,149 @@
 
         document.getElementById("inventoryCount").textContent =
             owned.length + (owned.length === 1 ? " item owned" : " items owned");
+
     }
 
+
+    // =====================================
+    // AVATAR APPEARANCE
+    // =====================================
+
     function updateAvatar() {
+
         const hat = getEquippedCosmetic("hat");
         const glasses = getEquippedCosmetic("glasses");
         const effect = getEquippedCosmetic("effect");
 
-        document.getElementById("avatarHat").textContent =
-            hat ? hat.icon : "";
-
-        document.getElementById("avatarGlasses").textContent =
-            glasses ? glasses.icon : "";
-
+        const hatElement = document.getElementById("avatarHat");
+        const glassesElement = document.getElementById("avatarGlasses");
         const effectElement = document.getElementById("avatarEffect");
 
+        // HEADWEAR
+
+        hatElement.innerHTML = "";
+        hatElement.className = "avatar-hat";
+
+        if (hat) {
+
+            hatElement.classList.add("cosmetic-" + hat.id);
+
+            const imagePath = cosmeticImages[hat.id];
+
+            if (imagePath) {
+
+                const img = document.createElement("img");
+
+                img.src = imagePath;
+                img.alt = hat.name;
+
+                img.onerror = () => {
+                    hatElement.textContent = hat.icon || "🎩";
+                };
+
+                hatElement.appendChild(img);
+
+            } else {
+
+                hatElement.textContent = hat.icon || "🎩";
+
+            }
+
+        }
+
+        // GLASSES
+
+        glassesElement.textContent = glasses ? glasses.icon : "";
+
+        // EFFECTS
+
+        effectElement.className = "avatar-effect";
+
         if (effect) {
+
             effectElement.classList.add("active");
+
+            if (effect.id === "diamond-aura") {
+                effectElement.classList.add("effect-diamond-aura");
+            }
+
+            if (effect.id === "lightning-aura") {
+                effectElement.classList.add("effect-lightning-aura");
+            }
+
             effectElement.title = effect.name;
+
         } else {
-            effectElement.classList.remove("active");
+
             effectElement.title = "";
+
         }
 
         updateEquipmentSlots();
+
     }
 
+
+    // =====================================
+    // EQUIPMENT SLOTS
+    // =====================================
+
     function updateEquipmentSlots() {
+
         ["hat", "glasses", "effect"].forEach(slot => {
+
             const item = getEquippedCosmetic(slot);
+
             const element = document.getElementById(slot + "Slot");
 
             if (item) {
+
                 element.textContent = "✓ " + item.name;
                 element.classList.add("equipped");
+
             } else {
+
                 element.textContent = "Empty";
                 element.classList.remove("equipped");
+
             }
+
         });
 
         document.querySelectorAll(".equipment-slot").forEach(element => {
+
             element.classList.toggle(
                 "selected",
                 element.dataset.slot === selectedSlot
             );
+
         });
+
     }
+
+
+    // =====================================
+    // SELECT EQUIPMENT SLOT
+    // =====================================
 
     function selectSlot(slot) {
+
         selectedSlot = slot;
+
         updateEquipmentSlots();
         renderInventory();
+
     }
 
+
+    // =====================================
+    // COSMETIC INVENTORY
+    // =====================================
+
     function renderInventory() {
+
         const container = document.getElementById("inventoryContent");
+
         const description = document.getElementById("inventoryDescription");
 
         const owned = getOwnedCosmetics();
@@ -719,41 +976,56 @@
             " cosmetics. Choose an item to equip it.";
 
         if (slotItems.length === 0) {
+
             container.innerHTML = `
                 <div class="empty-message">
                     <div style="font-size:35px; margin-bottom:10px;">📦</div>
+
                     <strong>No cosmetics here yet!</strong>
+
                     <p>Visit the Shop to find something for your ${slotNames[selectedSlot].toLowerCase()}.</p>
-                    <a href="shop.html" style="color:#a78bfa;">Visit the Shop →</a>
+
+                    <a href="shop.html" style="color:#a78bfa;">
+                        Visit the Shop →
+                    </a>
                 </div>
             `;
+
             return;
+
         }
 
         container.innerHTML = "";
 
         const grid = document.createElement("div");
+
         grid.className = "inventory-grid";
 
         slotItems.forEach(item => {
+
             const isEquipped = getEquippedId(selectedSlot) === item.id;
 
             const card = document.createElement("div");
+
             card.className = "cosmetic-card";
 
             const icon = document.createElement("div");
+
             icon.className = "cosmetic-icon";
             icon.textContent = item.icon || "🎁";
 
             const name = document.createElement("div");
+
             name.className = "cosmetic-name";
             name.textContent = item.name;
 
             const rarity = document.createElement("div");
+
             rarity.className = "cosmetic-rarity";
             rarity.textContent = item.rarity || "Cosmetic";
 
             const button = document.createElement("button");
+
             button.textContent = isEquipped ? "✓ Equipped" : "Equip";
 
             if (isEquipped) {
@@ -761,7 +1033,9 @@
             }
 
             button.addEventListener("click", () => {
+
                 if (isEquipped) {
+
                     const result = Squishlish.unequipCosmetic(selectedSlot);
 
                     if (result && result.success === false) {
@@ -770,7 +1044,9 @@
                     }
 
                     showMessage("Item unequipped!");
+
                 } else {
+
                     const result = Squishlish.equipCosmetic(item.id);
 
                     if (result && result.success === false) {
@@ -779,9 +1055,11 @@
                     }
 
                     showMessage(item.name + " equipped!");
+
                 }
 
                 refreshProfile();
+
             });
 
             card.appendChild(icon);
@@ -790,30 +1068,50 @@
             card.appendChild(button);
 
             grid.appendChild(card);
+
         });
 
         container.appendChild(grid);
+
     }
 
+
+    // =====================================
+    // REFRESH PROFILE
+    // =====================================
+
     function refreshProfile() {
+
         updateStats();
         updateAvatar();
         renderInventory();
+
     }
 
-    // Equipment tile click events
+
+    // =====================================
+    // EVENT LISTENERS
+    // =====================================
+
     document.querySelectorAll(".equipment-slot").forEach(element => {
+
         element.addEventListener("click", () => {
+
             selectSlot(element.dataset.slot);
+
         });
+
     });
 
-    // Refresh when progress.js changes the player's data
     window.addEventListener("squishlish:update", refreshProfile);
+
     window.addEventListener("pageshow", refreshProfile);
 
-    // Initial profile display
+
+    // INITIAL LOAD
+
     refreshProfile();
+
 </script>
 
 </body>
