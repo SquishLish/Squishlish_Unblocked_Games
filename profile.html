@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111126">
+    <title>My Profile | Squishlish</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --page: #111126;
+            --panel: #1c1b35;
+            --card: #242440;
+            --border: #383653;
+            --purple: #a78bfa;
+            --muted: #aaa8bf;
+            --green: #6ee7a0;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--page);
+            color: white;
+        }
+
+        header {
+            background: var(--panel);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            color: var(--purple);
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--purple);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 20px 60px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .profile-top {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        /* AVATAR */
+
+        .avatar-panel {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 190px;
+            height: 190px;
+            margin: 10px auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #39315f, #19182e);
+            border: 3px solid var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 30px #a78bfa33;
+        }
+
+        .avatar-character {
+            font-size: 95px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-hat,
+        .avatar-glasses {
+            position: absolute;
+            z-index: 3;
+            font-size: 42px;
+            pointer-events: none;
+        }
+
+        .avatar-hat {
+            top: 12px;
+        }
+
+        .avatar-glasses {
+            top: 76px;
+        }
+
+        .avatar-effect {
+            position: absolute;
+            inset: -9px;
+            border: 4px solid transparent;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .avatar-effect.active {
+            border-color: var(--purple);
+            box-shadow: 0 0 25px var(--purple);
+        }
+
+        .avatar-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        .avatar-level {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* STATS */
+
+        .stats-panel h2,
+        .section-title {
+            margin-top: 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            background: var(--card);
+            padding: 17px;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        .xp-section {
+            margin-top: 24px;
+        }
+
+        .xp-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .xp-bar {
+            height: 12px;
+            background: #101020;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .xp-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+            border-radius: 20px;
+            transition: width 0.4s;
+        }
+
+        /* EQUIPMENT */
+
+        .equipment-panel {
+            margin-bottom: 25px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-top: -5px;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .equipment-slot {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .equipment-slot:hover {
+            border-color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        .equipment-slot.selected {
+            border-color: var(--purple);
+            background: #30284d;
+        }
+
+        .slot-icon {
+            font-size: 37px;
+            margin-bottom: 10px;
+        }
+
+        .slot-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .slot-item {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .slot-item.equipped {
+            color: var(--green);
+        }
+
+        /* INVENTORY */
+
+        .inventory-panel {
+            margin-bottom: 25px;
+        }
+
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .inventory-count {
+            color: var(--purple);
+            font-size: 14px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cosmetic-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .cosmetic-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .cosmetic-name {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .cosmetic-rarity {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cosmetic-card button {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 9px;
+            background: var(--purple);
+            color: #171329;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cosmetic-card button:hover {
+            background: #c4b5fd;
+        }
+
+        .cosmetic-card button.unequip {
+            background: #393653;
+            color: white;
+        }
+
+        .cosmetic-card button.unequip:hover {
+            background: #514c70;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px 15px;
+            background: var(--card);
+            border-radius: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .slot-heading {
+            color: var(--purple);
+            font-size: 17px;
+            margin: 25px 0 12px;
+        }
+
+        .slot-heading:first-child {
+            margin-top: 0;
+        }
+
+        /* NOTIFICATION */
+
+        .profile-message {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #292644;
+            border: 1px solid var(--purple);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px #0005;
+            z-index: 100;
+            display: none;
+            max-width: 320px;
+        }
+
+        .profile-message.show {
+            display: block;
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .profile-top {
+                grid-template-columns: 1fr;
+            }
+
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🎮 SQUISHLISH</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Games</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="shop.html">Shop</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>👤 My Profile</h1>
+    <p class="subtitle">Your character, your cosmetics, your style.</p>
+
+    <!-- PROFILE TOP -->
+
+    <div class="profile-top">
+
+        <div class="panel avatar-panel">
+            <h2>Your Avatar</h2>
+
+            <div class="avatar">
+                <div class="avatar-effect" id="avatarEffect"></div>
+                <div class="avatar-character">🧑</div>
+                <div class="avatar-hat" id="avatarHat"></div>
+                <div class="avatar-glasses" id="avatarGlasses"></div>
+            </div>
+
+            <div class="avatar-name">Squishlish Player</div>
+            <div class="avatar-level" id="avatarLevel">Level 1</div>
+        </div>
+
+        <div class="panel stats-panel">
+            <h2>📊 Player Statistics</h2>
+
+            <div class="stat-grid">
+
+                <div class="stat">
+                    <div class="stat-label">⭐ LEVEL</div>
+                    <div class="stat-value" id="levelValue">1</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">🪙 SQUISHTOKENS</div>
+                    <div class="stat-value" id="tokenValue">0</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">✨ TOTAL XP</div>
+                    <div class="stat-value" id="xpValue">0</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">🎒 COSMETICS</div>
+                    <div class="stat-value" id="cosmeticValue">0</div>
+                </div>
+
+            </div>
+
+            <div class="xp-section">
+                <div class="xp-label">
+                    <span>Level progress</span>
+                    <span id="xpText">0 / 100 XP</span>
+                </div>
+
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EQUIPMENT SLOTS -->
+
+    <div class="panel equipment-panel">
+
+        <h2 class="section-title">🛡️ Avatar Equipment</h2>
+        <p class="section-description">
+            Choose an equipment slot to see the cosmetics you own.
+            Equip your favourite items to customise your avatar!
+        </p>
+
+        <div class="equipment-grid">
+
+            <div class="equipment-slot selected" data-slot="hat">
+                <div class="slot-icon">🎩</div>
+                <div class="slot-name">HEAD</div>
+                <div class="slot-item" id="hatSlot">Empty</div>
+            </div>
+
+            <div class="equipment-slot" data-slot="glasses">
+                <div class="slot-icon">🕶️</div>
+                <div class="slot-name">FACE</div>
+                <div class="slot-item" id="glassesSlot">Empty</div>
+            </div>
+
+            <div class="equipment-slot" data-slot="effect">
+                <div class="slot-icon">✨</div>
+                <div class="slot-name">EFFECT</div>
+                <div class="slot-item" id="effectSlot">Empty</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COSMETIC INVENTORY -->
+
+    <div class="panel inventory-panel">
+
+        <div class="inventory-header">
+            <h2 class="section-title">🎒 My Cosmetic Inventory</h2>
+            <span class="inventory-count" id="inventoryCount">0 items owned</span>
+        </div>
+
+        <p class="section-description" id="inventoryDescription">
+            Select an equipment slot above to browse your cosmetics.
+        </p>
+
+        <div id="inventoryContent"></div>
+
+    </div>
+
+</div>
+
+<div class="profile-message" id="profileMessage"></div>
+
+<!-- LOAD PROGRESSION SYSTEM -->
+<script src="progress.js"></script>
+
+<script>
+    const slotNames = {
+        hat: "Head",
+        glasses: "Face",
+        effect: "Effect"
+    };
+
+    let selectedSlot = "hat";
+
+    function getProgress() {
+        return Squishlish.getProgress();
+    }
+
+    function getOwnedCosmetics() {
+        return Squishlish.getOwnedCosmetics() || [];
+    }
+
+    function getCosmetic(id) {
+        return Squishlish.getCosmetic(id);
+    }
+
+    function getEquippedId(slot) {
+        const equipped = getProgress().equipped || {};
+        const item = equipped[slot];
+
+        if (!item) return null;
+
+        // Supports either an ID or a cosmetic object.
+        return typeof item === "string" ? item : item.id;
+    }
+
+    function getEquippedCosmetic(slot) {
+        const id = getEquippedId(slot);
+        return id ? getCosmetic(id) : null;
+    }
+
+    function showMessage(message) {
+        const box = document.getElementById("profileMessage");
+
+        box.textContent = message;
+        box.classList.add("show");
+
+        clearTimeout(window.profileMessageTimeout);
+
+        window.profileMessageTimeout = setTimeout(() => {
+            box.classList.remove("show");
+        }, 2500);
+    }
+
+    function updateStats() {
+        const data = getProgress();
+
+        const level = data.level || 1;
+        const xp = data.xp || 0;
+        const tokens = data.tokens || 0;
+
+        const requiredXP = Squishlish.nextLevelXP(level);
+        const percentage = requiredXP > 0
+            ? Math.min((xp / requiredXP) * 100, 100)
+            : 0;
+
+        const owned = getOwnedCosmetics();
+
+        document.getElementById("levelValue").textContent = level;
+        document.getElementById("tokenValue").textContent = tokens;
+        document.getElementById("xpValue").textContent = xp;
+        document.getElementById("cosmeticValue").textContent = owned.length;
+
+        document.getElementById("avatarLevel").textContent =
+            "Level " + level;
+
+        document.getElementById("xpText").textContent =
+            xp + " / " + requiredXP + " XP";
+
+        document.getElementById("xpFill").style.width =
+            percentage + "%";
+
+        document.getElementById("inventoryCount").textContent =
+            owned.length + (owned.length === 1 ? " item owned" : " items owned");
+    }
+
+    function updateAvatar() {
+        const hat = getEquippedCosmetic("hat");
+        const glasses = getEquippedCosmetic("glasses");
+        const effect = getEquippedCosmetic("effect");
+
+        document.getElementById("avatarHat").textContent =
+            hat ? hat.icon : "";
+
+        document.getElementById("avatarGlasses").textContent =
+            glasses ? glasses.icon : "";
+
+        const effectElement = document.getElementById("avatarEffect");
+
+        if (effect) {
+            effectElement.classList.add("active");
+            effectElement.title = effect.name;
+        } else {
+            effectElement.classList.remove("active");
+            effectElement.title = "";
+        }
+
+        updateEquipmentSlots();
+    }
+
+    function updateEquipmentSlots() {
+        ["hat", "glasses", "effect"].forEach(slot => {
+            const item = getEquippedCosmetic(slot);
+            const element = document.getElementById(slot + "Slot");
+
+            if (item) {
+                element.textContent = "✓ " + item.name;
+                element.classList.add("equipped");
+            } else {
+                element.textContent = "Empty";
+                element.classList.remove("equipped");
+            }
+        });
+
+        document.querySelectorAll(".equipment-slot").forEach(element => {
+            element.classList.toggle(
+                "selected",
+                element.dataset.slot === selectedSlot
+            );
+        });
+    }
+
+    function selectSlot(slot) {
+        selectedSlot = slot;
+        updateEquipmentSlots();
+        renderInventory();
+    }
+
+    function renderInventory() {
+        const container = document.getElementById("inventoryContent");
+        const description = document.getElementById("inventoryDescription");
+
+        const owned = getOwnedCosmetics();
+
+        const slotItems = owned.filter(item => item.slot === selectedSlot);
+
+        description.textContent =
+            "Showing your " + slotNames[selectedSlot].toLowerCase() +
+            " cosmetics. Choose an item to equip it.";
+
+        if (slotItems.length === 0) {
+            container.innerHTML = `
+                <div class="empty-message">
+                    <div style="font-size:35px; margin-bottom:10px;">📦</div>
+                    <strong>No cosmetics here yet!</strong>
+                    <p>Visit the Shop to find something for your ${slotNames[selectedSlot].toLowerCase()}.</p>
+                    <a href="shop.html" style="color:#a78bfa;">Visit the Shop →</a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = "";
+
+        const grid = document.createElement("div");
+        grid.className = "inventory-grid";
+
+        slotItems.forEach(item => {
+            const isEquipped = getEquippedId(selectedSlot) === item.id;
+
+            const card = document.createElement("div");
+            card.className = "cosmetic-card";
+
+            const icon = document.createElement("div");
+            icon.className = "cosmetic-icon";
+            icon.textContent = item.icon || "🎁";
+
+            const name = document.createElement("div");
+            name.className = "cosmetic-name";
+            name.textContent = item.name;
+
+            const rarity = document.createElement("div");
+            rarity.className = "cosmetic-rarity";
+            rarity.textContent = item.rarity || "Cosmetic";
+
+            const button = document.createElement("button");
+            button.textContent = isEquipped ? "✓ Equipped" : "Equip";
+
+            if (isEquipped) {
+                button.classList.add("unequip");
+            }
+
+            button.addEventListener("click", () => {
+                if (isEquipped) {
+                    const result = Squishlish.unequipCosmetic(selectedSlot);
+
+                    if (result && result.success === false) {
+                        showMessage(result.message || "Couldn't unequip item.");
+                        return;
+                    }
+
+                    showMessage("Item unequipped!");
+                } else {
+                    const result = Squishlish.equipCosmetic(item.id);
+
+                    if (result && result.success === false) {
+                        showMessage(result.message || "Couldn't equip item.");
+                        return;
+                    }
+
+                    showMessage(item.name + " equipped!");
+                }
+
+                refreshProfile();
+            });
+
+            card.appendChild(icon);
+            card.appendChild(name);
+            card.appendChild(rarity);
+            card.appendChild(button);
+
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    function refreshProfile() {
+        updateStats();
+        updateAvatar();
+        renderInventory();
+    }
+
+    // Equipment tile click events
+    document.querySelectorAll(".equipment-slot").forEach(element => {
+        element.addEventListener("click", () => {
+            selectSlot(element.dataset.slot);
+        });
+    });
+
+    // Refresh when progress.js changes the player's data
+    window.addEventListener("squishlish:update", refreshProfile);
+    window.addEventListener("pageshow", refreshProfile);
+
+    // Initial profile display
+    refreshProfile();
+</script>
+
+</body>
+</html>
