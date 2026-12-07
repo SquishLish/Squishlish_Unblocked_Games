@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111126">
+  <title>Developer Tools | Squishlish</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: dark;
+      --page: #111126;
+      --panel: #1c1b35;
+      --card: #242440;
+      --border: #383653;
+      --purple: #a78bfa;
+      --text: #f4f1ff;
+      --muted: #aaa8bf;
+      --green: #4ade80;
+      --red: #fb7185;
+      --gold: #facc15;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      color: var(--purple);
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .dev-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #806c2d;
+      background: #352e1b;
+      border-radius: 20px;
+      padding: 7px 12px;
+    }
+
+    .container {
+      width: min(1050px, calc(100% - 32px));
+      margin: 35px auto;
+    }
+
+    .login-card {
+      max-width: 430px;
+      margin: 90px auto;
+      padding: 32px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .field {
+      margin: 17px 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #111126;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--purple);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 17px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #171329;
+    }
+
+    .btn-green {
+      background: #166534;
+      color: white;
+    }
+
+    .btn-red {
+      background: #881f35;
+      color: white;
+    }
+
+    .btn-grey {
+      background: #393850;
+      color: white;
+    }
+
+    .btn-gold {
+      background: #b38b19;
+      color: #171329;
+    }
+
+    .full {
+      width: 100%;
+    }
+
+    .warning {
+      background: #382d17;
+      border: 1px solid #78602b;
+      color: #f5d98b;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .error {
+      color: var(--red);
+      font-size: 13px;
+      min-height: 20px;
+      margin-top: 12px;
+    }
+
+    .success {
+      color: var(--green);
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .dashboard-header p {
+      margin: 5px 0 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 20px;
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .stat-card strong {
+      font-size: 27px;
+    }
+
+    .token-value {
+      color: var(--gold);
+    }
+
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 13px;
+      margin-top: -10px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .button-row .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .danger-zone {
+      border-color: #783044;
+    }
+
+    .danger-zone h2 {
+      color: var(--red);
+    }
+
+    .notice {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      max-width: 360px;
+      background: #25243d;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      color: white;
+      border-radius: 10px;
+      padding: 15px 19px;
+      box-shadow: 0 8px 30px #0007;
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: 0.25s;
+    }
+
+    .notice.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .notice.bad {
+      border-left-color: var(--red);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px;
+    }
+
+    @media (max-width: 650px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 17px;
+      }
+
+      .dashboard-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">🎮 SQUISHLISH</div>
+    <div class="dev-label">DEVELOPER AREA</div>
+  </header>
+
+  <!-- LOGIN -->
+  <main id="loginScreen" class="container">
+    <div class="login-card">
+      <div class="lock-icon">🔐</div>
+      <h1>Developer Login</h1>
+      <p>This area is reserved for Squishlish development and testing.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="passwordInput">DEVELOPER PASSWORD</label>
+          <input
+            id="passwordInput"
+            type="password"
+            placeholder="Enter developer password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button class="btn btn-primary full" type="submit">
+          Unlock Developer Tools
+        </button>
+      </form>
+
+      <div id="loginError" class="error"></div>
+
+      <div class="warning">
+        <strong>Security notice:</strong> This password screen is a
+        client-side deterrent. It does not prevent someone from inspecting
+        or modifying the website's JavaScript.
+      </div>
+    </div>
+  </main>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard" class="container hidden">
+
+    <div class="dashboard-header">
+      <div>
+        <h1>Developer Dashboard</h1>
+        <p>Manage your Squishlish testing progress.</p>
+      </div>
+
+      <button class="btn btn-grey" id="logoutButton">
+        Lock Dashboard 🔒
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span>YOUR SQUISHTOKENS</span>
+        <strong class="token-value" id="tokenBalance">0 ST</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>CURRENT LEVEL</span>
+        <strong id="levelValue">1</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>OWNED COSMETICS</span>
+        <strong id="cosmeticCount">0</strong>
+      </div>
+    </div>
+
+    <!-- TOKEN MANAGER -->
+    <section class="section">
+      <h2>🪙 SquishToken Manager</h2>
+      <p class="section-description">
+        Add, remove or set your testing balance.
+      </p>
+
+      <div class="field">
+        <label for="tokenAmount">TOKEN AMOUNT</label>
+        <input
+          id="tokenAmount"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="e.g. 500"
+        >
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-green" id="addTokens">
+          + Add Tokens
+        </button>
+
+        <button class="btn btn-red" id="removeTokens">
+          − Remove Tokens
+        </button>
+
+        <button class="btn btn-gold" id="setTokens">
+          Set Exact Balance
+        </button>
+      </div>
+    </section>
+
+    <!-- COSMETIC MANAGER -->
+    <section class="section">
+      <h2>🎨 Cosmetic Manager</h2>
+      <p class="section-description">
+        Unlock or remove cosmetics to test the shop and profile.
+      </p>
+
+      <div class="field">
+        <label for="cosmeticSelect">SELECT COSMETIC</label>
+        <select id="cosmeticSelect">
+          <option value="">Loading cosmetics...</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-green" id="unlockCosmetic">
+          Unlock Cosmetic
+        </button>
+
+        <button class="btn btn-red" id="removeCosmetic">
+          Remove Cosmetic
+        </button>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENT MANAGER -->
+    <section class="section">
+      <h2>🏆 Achievement Manager</h2>
+      <p class="section-description">
+        Unlock achievements to test how they appear on the achievements page.
+        Manual unlocks here do not grant their normal rewards.
+      </p>
+
+      <div class="field">
+        <label for="achievementSelect">SELECT ACHIEVEMENT</label>
+        <select id="achievementSelect">
+          <option value="">Loading achievements...</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-green" id="unlockAchievement">
+          Unlock Achievement
+        </button>
+
+        <button class="btn btn-red" id="removeAchievement">
+          Remove Achievement
+        </button>
+      </div>
+    </section>
+
+    <!-- DANGER ZONE -->
+    <section class="section danger-zone">
+      <h2>⚠️ Danger Zone</h2>
+      <p class="section-description">
+        These actions can permanently change or erase your local progress.
+      </p>
+
+      <button class="btn btn-red" id="resetProgress">
+        Reset All Squishlish Progress
+      </button>
+    </section>
+
+    <div class="warning">
+      <strong>Remember:</strong> Your Squishlish progress is currently stored
+      in this browser using localStorage. Changes here affect this browser,
+      not your friend's account or another device.
+    </div>
+
+  </main>
+
+  <div id="notice" class="notice"></div>
+
+  <footer class="footer">
+    SQUISHLISH DEVELOPER TOOLS · PRIVATE TESTING AREA
+  </footer>
+
+  <!-- Load the existing progression system -->
+  <script src="progress.js"></script>
+
+  <script>
+    /* =========================================
+       DEVELOPER SETTINGS
+       ========================================= */
+
+    // CHANGE THIS BEFORE UPLOADING TO GITHUB.
+    // This is a client-side password, not secure server authentication.
+    const DEV_PASSWORD = "GyMnAsIuM2A";
+
+    const STORAGE_KEY = "squishlishProgress";
+    const AUTH_KEY = "squishlishDevSession";
+    const ATTEMPT_KEY = "squishlishDevAttempts";
+    const LOCK_KEY = "squishlishDevLockUntil";
+
+    const MAX_ATTEMPTS = 5;
+    const LOCKOUT_MINUTES = 5;
+
+    /* =========================================
+       ELEMENTS
+       ========================================= */
+
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginError = document.getElementById("loginError");
+    const notice = document.getElementById("notice");
+
+    /* =========================================
+       NOTIFICATIONS
+       ========================================= */
+
+    function showNotice(message, bad = false) {
+      notice.textContent = message;
+      notice.classList.toggle("bad", bad);
+      notice.classList.add("show");
+
+      clearTimeout(showNotice.timer);
+
+      showNotice.timer = setTimeout(() => {
+        notice.classList.remove("show");
+      }, 3000);
+    }
+
+    /* =========================================
+       LOGIN SYSTEM
+       ========================================= */
+
+    function showLogin() {
+      loginScreen.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+      passwordInput.value = "";
+    }
+
+    function showDashboard() {
+      loginScreen.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+
+      refreshDashboard();
+    }
+
+    function isLockedOut() {
+      const lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
+      return Date.now() < lockUntil;
+    }
+
+    function updateLockoutMessage() {
+      const lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
+      const seconds = Math.ceil((lockUntil - Date.now()) / 1000);
+
+      if (seconds > 0) {
+        loginError.textContent =
+          "Too many attempts. Try again in " + seconds + " seconds.";
+        return true;
+      }
+
+      return false;
+    }
+
+    loginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (isLockedOut()) {
+        updateLockoutMessage();
+        return;
+      }
+
+      const enteredPassword = passwordInput.value;
+
+      if (enteredPassword === DEV_PASSWORD) {
+        localStorage.removeItem(ATTEMPT_KEY);
+        localStorage.removeItem(LOCK_KEY);
+
+        sessionStorage.setItem(AUTH_KEY, "true");
+
+        loginError.textContent = "";
+        showDashboard();
+        showNotice("Developer access granted!");
+      } else {
+        let attempts = Number(localStorage.getItem(ATTEMPT_KEY) || 0);
+        attempts++;
+
+        localStorage.setItem(ATTEMPT_KEY, String(attempts));
+
+        if (attempts >= MAX_ATTEMPTS) {
+          const lockUntil =
+            Date.now() + LOCKOUT_MINUTES * 60 * 1000;
+
+          localStorage.setItem(LOCK_KEY, String(lockUntil));
+          updateLockoutMessage();
+        } else {
+          loginError.textContent =
+            "Incorrect password. " +
+            (MAX_ATTEMPTS - attempts) +
+            " attempts remaining.";
+        }
+
+        passwordInput.value = "";
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      showLogin();
+      showNotice("Developer dashboard locked.");
+    });
+
+    /* =========================================
+       PROGRESS DATA
+       ========================================= */
+
+    function getStoredProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+          throw new Error("No saved progress found.");
+        }
+
+        const data = JSON.parse(saved);
+
+        if (!data || typeof data !== "object") {
+          throw new Error("Invalid progress data.");
+        }
+
+        return data;
+      } catch (error) {
+        console.error("Could not read Squishlish progress:", error);
+        return null;
+      }
+    }
+
+    function saveStoredProgress(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+        // Notify any other open Squishlish tabs.
+        window.dispatchEvent(new StorageEvent("storage", {
+          key: STORAGE_KEY,
+          newValue: JSON.stringify(data),
+          storageArea: localStorage
+        }));
+
+        refreshDashboard();
+        showNotice("Progress successfully updated!");
+
+        return true;
+      } catch (error) {
+        console.error("Could not save progress:", error);
+        showNotice("Could not save progress.", true);
+        return false;
+      }
+    }
+
+    function requireProgress() {
+      const data = getStoredProgress();
+
+      if (!data) {
+        showNotice("Progress data could not be loaded.", true);
+        return null;
+      }
+
+      if (!Array.isArray(data.cosmetics)) data.cosmetics = [];
+      if (!Array.isArray(data.achievements)) data.achievements = [];
+
+      if (!Number.isFinite(Number(data.tokens))) data.tokens = 0;
+      if (!Number.isFinite(Number(data.level))) data.level = 1;
+
+      return data;
+    }
+
+    /* =========================================
+       DASHBOARD REFRESH
+       ========================================= */
+
+    function refreshDashboard() {
+      const data = getStoredProgress();
+
+      if (!data) return;
+
+      document.getElementById("tokenBalance").textContent =
+        Math.floor(Number(data.tokens) || 0).toLocaleString() + " ST";
+
+      document.getElementById("levelValue").textContent =
+        Number(data.level) || 1;
+
+      document.getElementById("cosmeticCount").textContent =
+        Array.isArray(data.cosmetics) ? data.cosmetics.length : 0;
+
+      loadCosmeticOptions();
+      loadAchievementOptions();
+    }
+
+    /* =========================================
+       TOKEN MANAGER
+       ========================================= */
+
+    function getTokenAmount() {
+      const amount = Number(
+        document.getElementById("tokenAmount").value
+      );
+
+      if (!Number.isSafeInteger(amount) || amount < 0) {
+        showNotice("Enter a valid whole number of tokens.", true);
+        return null;
+      }
+
+      return amount;
+    }
+
+    document.getElementById("addTokens").addEventListener("click", () => {
+      const amount = getTokenAmount();
+      if (amount === null) return;
+
+      const data = requireProgress();
+      if (!data) return;
+
+      data.tokens = Math.max(0, Number(data.tokens) || 0) + amount;
+
+      saveStoredProgress(data);
+    });
+
+    document.getElementById("removeTokens").addEventListener("click", () => {
+      const amount = getTokenAmount();
+      if (amount === null) return;
+
+      const data = requireProgress();
+      if (!data) return;
+
+      data.tokens = Math.max(
+        0,
+        (Number(data.tokens) || 0) - amount
+      );
+
+      saveStoredProgress(data);
+    });
+
+    document.getElementById("setTokens").addEventListener("click", () => {
+      const amount = getTokenAmount();
+      if (amount === null) return;
+
+      const data = requireProgress();
+      if (!data) return;
+
+      data.tokens = amount;
+
+      saveStoredProgress(data);
+    });
+
+    /* =========================================
+       COSMETIC MANAGER
+       ========================================= */
+
+    function getCosmetics() {
+      if (
+        !window.Squishlish ||
+        typeof window.Squishlish.getCosmetics !== "function"
+      ) {
+        return [];
+      }
+
+      return window.Squishlish.getCosmetics() || [];
+    }
+
+    function loadCosmeticOptions() {
+      const select = document.getElementById("cosmeticSelect");
+      const cosmetics = getCosmetics();
+      const previousValue = select.value;
+
+      select.innerHTML = '<option value="">Choose a cosmetic...</option>';
+
+      cosmetics.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent =
+          (item.icon || "🎨") + " " + item.name +
+          " (" + (item.rarity || "Unknown") + ")";
+
+        select.appendChild(option);
+      });
+
+      if (cosmetics.some(item => item.id === previousValue)) {
+        select.value = previousValue;
+      }
+    }
+
+    document.getElementById("unlockCosmetic").addEventListener("click", () => {
+      const id = document.getElementById("cosmeticSelect").value;
+
+      if (!id) {
+        showNotice("Choose a cosmetic first.", true);
+        return;
+      }
+
+      const data = requireProgress();
+      if (!data) return;
+
+      if (data.cosmetics.includes(id)) {
+        showNotice("You already own this cosmetic.", true);
+        return;
+      }
+
+      data.cosmetics.push(id);
+      saveStoredProgress(data);
+    });
+
+    document.getElementById("removeCosmetic").addEventListener("click", () => {
+      const id = document.getElementById("cosmeticSelect").value;
+
+      if (!id) {
+        showNotice("Choose a cosmetic first.", true);
+        return;
+      }
+
+      const data = requireProgress();
+      if (!data) return;
+
+      data.cosmetics = data.cosmetics.filter(item => item !== id);
+
+      if (data.equipped) {
+        for (const slot of Object.keys(data.equipped)) {
+          const cosmetic = getCosmetics().find(item => item.id === id);
+
+          if (cosmetic && data.equipped[slot] === id) {
+            data.equipped[slot] = null;
+          }
+        }
+      }
+
+      saveStoredProgress(data);
+    });
+
+    /* =========================================
+       ACHIEVEMENT MANAGER
+       ========================================= */
+
+    function getAchievements() {
+      if (
+        !window.Squishlish ||
+        typeof window.Squishlish.getAchievements !== "function"
+      ) {
+        return [];
+      }
+
+      return window.Squishlish.getAchievements() || [];
+    }
+
+    function loadAchievementOptions() {
+      const select = document.getElementById("achievementSelect");
+      const achievements = getAchievements();
+      const previousValue = select.value;
+
+      select.innerHTML =
+        '<option value="">Choose an achievement...</option>';
+
+      achievements.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = "🏆 " + item.name;
+        select.appendChild(option);
+      });
+
+      if (achievements.some(item => item.id === previousValue)) {
+        select.value = previousValue;
+      }
+    }
+
+    document.getElementById("unlockAchievement").addEventListener("click", () => {
+      const id = document.getElementById("achievementSelect").value;
+
+      if (!id) {
+        showNotice("Choose an achievement first.", true);
+        return;
+      }
+
+      const data = requireProgress();
+      if (!data) return;
+
+      if (data.achievements.includes(id)) {
+        showNotice("This achievement is already unlocked.", true);
+        return;
+      }
+
+      data.achievements.push(id);
+      saveStoredProgress(data);
+    });
+
+    document.getElementById("removeAchievement").addEventListener("click", () => {
+      const id = document.getElementById("achievementSelect").value;
+
+      if (!id) {
+        showNotice("Choose an achievement first.", true);
+        return;
+      }
+
+      const data = requireProgress();
+      if (!data) return;
+
+      data.achievements =
+        data.achievements.filter(item => item !== id);
+
+      saveStoredProgress(data);
+    });
+
+    /* =========================================
+       RESET PROGRESS
+       ========================================= */
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      const confirmation = prompt(
+        'This will erase your local Squishlish progress.\n\n' +
+        'Type RESET to confirm.'
+      );
+
+      if (confirmation !== "RESET") {
+        showNotice("Progress reset cancelled.", true);
+        return;
+      }
+
+      localStorage.removeItem(STORAGE_KEY);
+
+      showNotice("Progress reset. Reloading...");
+
+      setTimeout(() => {
+        location.reload();
+      }, 700);
+    });
+
+    /* =========================================
+       INITIALISATION
+       ========================================= */
+
+    if (sessionStorage.getItem(AUTH_KEY) === "true") {
+      showDashboard();
+    } else {
+      showLogin();
+    }
+
+    if (isLockedOut()) {
+      updateLockoutMessage();
+    }
+
+  </script>
+
+</body>
+</html>
