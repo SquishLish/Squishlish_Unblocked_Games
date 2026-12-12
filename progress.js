@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -9,7 +8,11 @@
   const STORAGE_KEY = "squishlishProgress";
 
   const ALL_CATEGORIES = [
-    "arcade", "racing", "puzzle", "action", "multiplayer"
+    "arcade",
+    "racing",
+    "puzzle",
+    "action",
+    "multiplayer"
   ];
 
   const GAME_CATEGORIES = {
@@ -17,13 +20,17 @@
     "slope": "arcade",
     "crossy-road": "arcade",
     "stickman-hook": "arcade",
+
     "level-devil": "puzzle",
     "fireboy-and-watergirl": "puzzle",
     "the-impossible-quiz": "puzzle",
+
     "krunker": "action",
     "geometry-dash": "action",
+
     "gulper": "multiplayer",
     "paper-io": "multiplayer",
+
     "moto-x3m": "racing",
     "polytrack": "racing"
   };
@@ -46,138 +53,309 @@
   const ALL_GAMES = Object.keys(GAME_CATEGORIES);
 
   // ==========================================
+  // NINE EQUIPMENT SLOTS
+  // ==========================================
+
+  const EQUIPMENT_SLOTS = [
+    "hat",
+    "glasses",
+    "outfit",
+    "accessory",
+    "mask",
+    "aura",
+    "trail",
+    "mystery",
+    "special"
+  ];
+
+  // ==========================================
   // ACHIEVEMENTS
   // ==========================================
 
   const ACHIEVEMENTS = [
-    { id: "welcome", title: "Welcome Aboard", description: "Visit the Squishlish homepage for the first time.", icon: "👋", rewardXP: 50, rewardST: 25 },
-    { id: "bookworm", title: "Bookworm", description: "Visit the game library for the first time.", icon: "📚", rewardXP: 50, rewardST: 25 },
-    { id: "first-game", title: "Let's Play!", description: "Open your first game page.", icon: "🎮", rewardXP: 50, rewardST: 25 },
-    { id: "explorer", title: "Explorer", description: "Visit 5 different game pages.", icon: "🧭", rewardXP: 100, rewardST: 50 },
-    { id: "game-collector", title: "Game Collector", description: "Visit 10 different game pages.", icon: "🏅", rewardXP: 200, rewardST: 100 },
-    { id: "legend", title: "Squishlish Legend", description: "Visit every game page on the website.", icon: "🏆", rewardXP: 500, rewardST: 250 },
-    { id: "category-hopper", title: "Category Hopper", description: "Visit a game category page for the first time.", icon: "🗂️", rewardXP: 50, rewardST: 25 },
-    { id: "all-rounder", title: "All-Rounder", description: "Visit all 5 game categories.", icon: "🌈", rewardXP: 150, rewardST: 75 },
-    { id: "everything", title: "A Bit of Everything", description: "Visit at least one game page in every category.", icon: "🎯", rewardXP: 200, rewardST: 100 },
-    { id: "trophy-room", title: "Trophy Room", description: "Visit the achievements page.", icon: "🏛️", rewardXP: 50, rewardST: 25 },
-    { id: "shop-visitor", title: "Shopaholic", description: "Visit the Squishlish Shop.", icon: "🛍️", rewardXP: 50, rewardST: 25 },
-    { id: "profile-visitor", title: "That's Me!", description: "Visit your player profile.", icon: "👤", rewardXP: 50, rewardST: 25 },
-    { id: "first-cosmetic", title: "Looking Fresh", description: "Purchase or unlock your first cosmetic.", icon: "✨", rewardXP: 100, rewardST: 50 },
-    { id: "style-starter", title: "Style Starter", description: "Collect 3 different cosmetics.", icon: "🎨", rewardXP: 150, rewardST: 75 },
-    { id: "wardrobe", title: "Walking Wardrobe", description: "Collect 5 different cosmetics.", icon: "👕", rewardXP: 250, rewardST: 125 }
+    {
+      id: "welcome",
+      title: "Welcome Aboard",
+      description: "Visit the Squishlish homepage for the first time.",
+      icon: "👋",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "bookworm",
+      title: "Bookworm",
+      description: "Visit the game library for the first time.",
+      icon: "📚",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "first-game",
+      title: "Let's Play!",
+      description: "Open your first game page.",
+      icon: "🎮",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "explorer",
+      title: "Explorer",
+      description: "Visit 5 different game pages.",
+      icon: "🧭",
+      rewardXP: 100,
+      rewardST: 50
+    },
+    {
+      id: "game-collector",
+      title: "Game Collector",
+      description: "Visit 10 different game pages.",
+      icon: "🏅",
+      rewardXP: 200,
+      rewardST: 100
+    },
+    {
+      id: "legend",
+      title: "Squishlish Legend",
+      description: "Visit every game page on the website.",
+      icon: "🏆",
+      rewardXP: 500,
+      rewardST: 250
+    },
+    {
+      id: "category-hopper",
+      title: "Category Hopper",
+      description: "Visit a game category page for the first time.",
+      icon: "🗂️",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "all-rounder",
+      title: "All-Rounder",
+      description: "Visit all 5 game categories.",
+      icon: "🌈",
+      rewardXP: 150,
+      rewardST: 75
+    },
+    {
+      id: "everything",
+      title: "A Bit of Everything",
+      description: "Visit at least one game page in every category.",
+      icon: "🎯",
+      rewardXP: 200,
+      rewardST: 100
+    },
+    {
+      id: "trophy-room",
+      title: "Trophy Room",
+      description: "Visit the achievements page.",
+      icon: "🏛️",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "shop-visitor",
+      title: "Shopaholic",
+      description: "Visit the Squishlish Shop.",
+      icon: "🛍️",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "profile-visitor",
+      title: "That's Me!",
+      description: "Visit your player profile.",
+      icon: "👤",
+      rewardXP: 50,
+      rewardST: 25
+    },
+    {
+      id: "first-cosmetic",
+      title: "Looking Fresh",
+      description: "Purchase or unlock your first cosmetic.",
+      icon: "✨",
+      rewardXP: 100,
+      rewardST: 50
+    },
+    {
+      id: "style-starter",
+      title: "Style Starter",
+      description: "Collect 3 different cosmetics.",
+      icon: "🎨",
+      rewardXP: 150,
+      rewardST: 75
+    },
+    {
+      id: "wardrobe",
+      title: "Walking Wardrobe",
+      description: "Collect 5 different cosmetics.",
+      icon: "👕",
+      rewardXP: 250,
+      rewardST: 125
+    }
   ];
 
   // ==========================================
-  // 200-COSMETIC MEGA CATALOGUE
+  // 200-COSMETIC CATALOGUE
   // ==========================================
 
   const SHOP_CATEGORIES = [
     {
-      id: "hats", name: "Hats", icon: "🎩", slot: "hat",
+      id: "hats",
+      name: "Hats",
+      icon: "🎩",
+      slot: "hat",
       names: [
-        "Blue Cap", "Red Bow", "Headphones", "Golden Crown", "Wizard Hat",
-        "Galaxy Crown", "Pirate Hat", "Cowboy Hat", "Beanie", "Top Hat",
-        "Bucket Hat", "Party Hat", "Chef Hat", "Viking Helmet", "Knight Helmet",
-        "Flower Crown", "Santa Hat", "Crown of Stars", "Frog Hat", "Dino Hood",
+        "Blue Cap", "Red Bow", "Headphones", "Golden Crown",
+        "Wizard Hat", "Galaxy Crown", "Pirate Hat", "Cowboy Hat",
+        "Beanie", "Top Hat", "Bucket Hat", "Party Hat",
+        "Chef Hat", "Viking Helmet", "Knight Helmet", "Flower Crown",
+        "Santa Hat", "Crown of Stars", "Frog Hat", "Dino Hood",
         "Straw Hat", "Detective Hat", "Ninja Headband", "Royal Tiara",
-        "Bunny Ears", "Cat Ears", "Devil Horns", "Angel Halo", "Space Helmet",
-        "Golden Top Hat"
+        "Bunny Ears", "Cat Ears", "Devil Horns", "Angel Halo",
+        "Space Helmet", "Golden Top Hat"
       ]
     },
     {
-      id: "glasses", name: "Glasses", icon: "🕶️", slot: "glasses",
+      id: "glasses",
+      name: "Glasses",
+      icon: "🕶️",
+      slot: "glasses",
       names: [
-        "Cool Glasses", "Golden Shades", "Pixel Glasses", "Round Glasses",
-        "Star Glasses", "Heart Glasses", "Neon Shades", "Retro Specs",
-        "Futuristic Visor", "Red Shades", "Blue Shades", "Rainbow Glasses",
-        "Night Vision", "Cyber Visor", "Steampunk Goggles", "Monocle",
-        "Frosted Glasses", "Flame Shades", "Diamond Specs", "Galaxy Visor"
+        "Cool Glasses", "Golden Shades", "Pixel Glasses",
+        "Round Glasses", "Star Glasses", "Heart Glasses",
+        "Neon Shades", "Retro Specs", "Futuristic Visor",
+        "Red Shades", "Blue Shades", "Rainbow Glasses",
+        "Night Vision", "Cyber Visor", "Steampunk Goggles",
+        "Monocle", "Frosted Glasses", "Flame Shades",
+        "Diamond Specs", "Galaxy Visor"
       ]
     },
     {
-      id: "outfits", name: "Outfits", icon: "👕", slot: "effect",
+      id: "outfits",
+      name: "Outfits",
+      icon: "👕",
+      slot: "outfit",
       names: [
-        "Classic Hoodie", "Space Suit", "Racing Suit", "Ninja Outfit",
-        "Royal Robes", "Pixel Armor", "Golden Jacket", "Frost Suit",
-        "Fire Suit", "Jungle Explorer", "Astronaut Outfit", "Knight Armor",
-        "Wizard Robes", "Cyber Outfit", "Pirate Outfit", "Sporty Tracksuit",
-        "Cloud Costume", "Shadow Suit", "Rainbow Outfit", "Dino Costume",
-        "Detective Coat", "Superhero Suit", "Neon Jacket", "Winter Coat",
-        "Dragon Armor", "Galaxy Robe", "Steampunk Suit", "Beach Outfit",
-        "Phantom Costume", "Diamond Armor"
+        "Classic Hoodie", "Space Suit", "Racing Suit",
+        "Ninja Outfit", "Royal Robes", "Pixel Armor",
+        "Golden Jacket", "Frost Suit", "Fire Suit",
+        "Jungle Explorer", "Astronaut Outfit", "Knight Armor",
+        "Wizard Robes", "Cyber Outfit", "Pirate Outfit",
+        "Sporty Tracksuit", "Cloud Costume", "Shadow Suit",
+        "Rainbow Outfit", "Dino Costume", "Detective Coat",
+        "Superhero Suit", "Neon Jacket", "Winter Coat",
+        "Dragon Armor", "Galaxy Robe", "Steampunk Suit",
+        "Beach Outfit", "Phantom Costume", "Diamond Armor"
       ]
     },
     {
-      id: "auras", name: "Auras & Effects", icon: "✨", slot: "effect",
+      id: "auras",
+      name: "Auras & Effects",
+      icon: "✨",
+      slot: "aura",
       names: [
-        "Diamond Aura", "Lightning Aura", "Dragon Wings", "Fire Aura",
-        "Ice Aura", "Shadow Aura", "Rainbow Aura", "Golden Glow",
-        "Neon Pulse", "Star Sparkles", "Galaxy Burst", "Poison Mist",
-        "Electric Storm", "Frost Ring", "Solar Flare", "Moonlight Glow",
-        "Pixel Glitch", "Magic Swirl", "Cosmic Energy", "Bubble Aura",
-        "Crystal Shine", "Phantom Flames", "Thunder Cloud", "Emerald Glow",
+        "Diamond Aura", "Lightning Aura", "Dragon Wings",
+        "Fire Aura", "Ice Aura", "Shadow Aura",
+        "Rainbow Aura", "Golden Glow", "Neon Pulse",
+        "Star Sparkles", "Galaxy Burst", "Poison Mist",
+        "Electric Storm", "Frost Ring", "Solar Flare",
+        "Moonlight Glow", "Pixel Glitch", "Magic Swirl",
+        "Cosmic Energy", "Bubble Aura", "Crystal Shine",
+        "Phantom Flames", "Thunder Cloud", "Emerald Glow",
         "Prismatic Aura"
       ]
     },
     {
-      id: "accessories", name: "Accessories", icon: "🎒", slot: "hat",
+      id: "accessories",
+      name: "Accessories",
+      icon: "🎒",
+      slot: "accessory",
       names: [
-        "Mini Backpack", "Golden Backpack", "Jetpack", "Shoulder Parrot",
-        "Tiny Dragon", "Floating Star", "Magic Wand", "Golden Sword",
-        "Pixel Shield", "Lucky Clover", "Music Notes", "Mini Robot",
-        "Pet Slime", "Floating Heart", "Crystal Pendant", "Wristband",
-        "Treasure Key", "Mini Trophy", "Butterfly Friend", "Pocket Watch",
-        "Rocket Pack", "Tiny UFO", "Golden Bell", "Rainbow Badge",
+        "Mini Backpack", "Golden Backpack", "Jetpack",
+        "Shoulder Parrot", "Tiny Dragon", "Floating Star",
+        "Magic Wand", "Golden Sword", "Pixel Shield",
+        "Lucky Clover", "Music Notes", "Mini Robot",
+        "Pet Slime", "Floating Heart", "Crystal Pendant",
+        "Wristband", "Treasure Key", "Mini Trophy",
+        "Butterfly Friend", "Pocket Watch", "Rocket Pack",
+        "Tiny UFO", "Golden Bell", "Rainbow Badge",
         "Mystery Companion"
       ]
     },
     {
-      id: "masks", name: "Masks", icon: "🎭", slot: "glasses",
+      id: "masks",
+      name: "Masks",
+      icon: "🎭",
+      slot: "mask",
       names: [
-        "Ninja Mask", "Fox Mask", "Cat Mask", "Skull Mask",
-        "Robot Mask", "Dragon Mask", "Phantom Mask", "Plague Mask",
-        "Tiger Mask", "Frog Mask", "Demon Mask", "Samurai Mask",
-        "Cyber Mask", "Golden Mask", "Ice Mask", "Fire Mask",
-        "Pixel Mask", "Alien Mask", "Shadow Mask", "Crystal Mask"
+        "Ninja Mask", "Fox Mask", "Cat Mask",
+        "Skull Mask", "Robot Mask", "Dragon Mask",
+        "Phantom Mask", "Plague Mask", "Tiger Mask",
+        "Frog Mask", "Demon Mask", "Samurai Mask",
+        "Cyber Mask", "Golden Mask", "Ice Mask",
+        "Fire Mask", "Pixel Mask", "Alien Mask",
+        "Shadow Mask", "Crystal Mask"
       ]
     },
     {
-      id: "trails", name: "Trails", icon: "💫", slot: "effect",
+      id: "trails",
+      name: "Trails",
+      icon: "💫",
+      slot: "trail",
       names: [
-        "Rainbow Trail", "Fire Trail", "Ice Trail", "Star Trail",
-        "Pixel Trail", "Lightning Trail", "Bubble Trail", "Smoke Trail",
-        "Golden Trail", "Galaxy Trail", "Neon Trail", "Flower Trail",
-        "Shadow Trail", "Crystal Trail", "Confetti Trail", "Comet Trail",
-        "Frost Trail", "Emerald Trail", "Glitch Trail", "Prism Trail"
+        "Rainbow Trail", "Fire Trail", "Ice Trail",
+        "Star Trail", "Pixel Trail", "Lightning Trail",
+        "Bubble Trail", "Smoke Trail", "Golden Trail",
+        "Galaxy Trail", "Neon Trail", "Flower Trail",
+        "Shadow Trail", "Crystal Trail", "Confetti Trail",
+        "Comet Trail", "Frost Trail", "Emerald Trail",
+        "Glitch Trail", "Prism Trail"
       ]
     },
     {
-      id: "mystery", name: "Mystery Items", icon: "❔", slot: "effect",
+      id: "mystery",
+      name: "Mystery Items",
+      icon: "❔",
+      slot: "mystery",
       names: [
-        "Mystery Orb", "Enchanted Cube", "Unknown Relic", "Hidden Treasure",
-        "Ancient Rune", "Lucky Charm", "Phantom Token", "Secret Portal",
-        "Magic Compass", "Cosmic Egg", "Time Crystal", "Lost Artifact",
+        "Mystery Orb", "Enchanted Cube", "Unknown Relic",
+        "Hidden Treasure", "Ancient Rune", "Lucky Charm",
+        "Phantom Token", "Secret Portal", "Magic Compass",
+        "Cosmic Egg", "Time Crystal", "Lost Artifact",
         "Mystery Spark", "Shadow Relic", "Golden Mystery"
       ]
     },
     {
-      id: "special", name: "Special & Legendary", icon: "👑", slot: "hat",
+      id: "special",
+      name: "Special & Legendary",
+      icon: "👑",
+      slot: "special",
       names: [
-        "Royal Galaxy Crown", "Celestial Halo", "Infinite Crown",
-        "Dragon King's Wings", "Eternal Flame", "Golden Phoenix",
-        "Void Emperor", "Cosmic Overlord", "Diamond Monarch",
-        "Legendary Champion", "Starlight Sovereign", "Ancient Guardian",
-        "Supreme Wizard", "Mythic Dragon Crown", "Squishlish Legend"
+        "Royal Galaxy Crown", "Celestial Halo",
+        "Infinite Crown", "Dragon King's Wings",
+        "Eternal Flame", "Golden Phoenix", "Void Emperor",
+        "Cosmic Overlord", "Diamond Monarch",
+        "Legendary Champion", "Starlight Sovereign",
+        "Ancient Guardian", "Supreme Wizard",
+        "Mythic Dragon Crown", "Squishlish Legend"
       ]
     }
   ];
 
-  const RARITIES = ["Common", "Uncommon", "Rare", "Epic", "Legendary"];
+  const RARITIES = [
+    "Common",
+    "Uncommon",
+    "Rare",
+    "Epic",
+    "Legendary"
+  ];
 
   const RARITY_PATTERN = [
     "Common", "Common", "Common", "Common",
     "Common", "Common", "Common", "Common",
-    "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon",
+    "Uncommon", "Uncommon", "Uncommon", "Uncommon",
+    "Uncommon",
     "Rare", "Rare", "Rare", "Rare",
     "Epic", "Epic",
     "Legendary"
@@ -203,6 +381,9 @@
     special: ["👑", "🐉", "🌌", "🏆", "💫", "🔱"]
   };
 
+  // Preserve the original cosmetic IDs so existing inventories
+  // and shop references continue to work.
+
   const LEGACY_IDS = {
     "Blue Cap": "blue-cap",
     "Cool Glasses": "cool-glasses",
@@ -217,41 +398,6 @@
     "Galaxy Crown": "galaxy-crown"
   };
 
-  function slugify(value) {
-    return value.toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-  }
-
-  const COSMETICS = [];
-
-  SHOP_CATEGORIES.forEach((category, categoryIndex) => {
-    category.names.forEach((name, itemIndex) => {
-      const patternIndex =
-        (itemIndex + categoryIndex * 3) % RARITY_PATTERN.length;
-
-      let rarity = RARITY_PATTERN[patternIndex];
-
-      if (category.id === "special") {
-        rarity = ["Rare", "Rare", "Epic", "Epic", "Legendary"][itemIndex % 5];
-      }
-
-      const icons = CATEGORY_ICONS[category.id];
-
-      COSMETICS.push({
-        id: LEGACY_IDS[name] || `${category.id}-${slugify(name)}`,
-        name,
-        icon: icons[itemIndex % icons.length],
-        rarity,
-        slot: category.slot,
-        category: category.id,
-        categoryName: category.name,
-        description: `${name} — a ${rarity.toLowerCase()} Squishlish cosmetic.`
-      });
-    });
-  });
-
-  // Preserve the original icons for the original 11 cosmetics.
   const LEGACY_ICONS = {
     "blue-cap": "🧢",
     "cool-glasses": "🕶️",
@@ -266,12 +412,59 @@
     "galaxy-crown": "🌌"
   };
 
-  COSMETICS.forEach(item => {
-    if (LEGACY_ICONS[item.id]) item.icon = LEGACY_ICONS[item.id];
+  function slugify(value) {
+    return value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  const COSMETICS = [];
+
+  SHOP_CATEGORIES.forEach((category, categoryIndex) => {
+    category.names.forEach((name, itemIndex) => {
+      const patternIndex =
+        (itemIndex + categoryIndex * 3) % RARITY_PATTERN.length;
+
+      let rarity = RARITY_PATTERN[patternIndex];
+
+      if (category.id === "special") {
+        rarity = [
+          "Rare",
+          "Rare",
+          "Epic",
+          "Epic",
+          "Legendary"
+        ][itemIndex % 5];
+      }
+
+      const icons = CATEGORY_ICONS[category.id];
+
+      const cosmetic = {
+        id: LEGACY_IDS[name] || `${category.id}-${slugify(name)}`,
+        name,
+        icon: icons[itemIndex % icons.length],
+        rarity,
+        slot: category.slot,
+        category: category.id,
+        categoryName: category.name,
+        description:
+          `${name} — a ${rarity.toLowerCase()} Squishlish cosmetic.`
+      };
+
+      if (LEGACY_ICONS[cosmetic.id]) {
+        cosmetic.icon = LEGACY_ICONS[cosmetic.id];
+      }
+
+      COSMETICS.push(cosmetic);
+    });
   });
 
   if (COSMETICS.length !== 200) {
-    console.error("Squishlish catalogue should contain 200 items. Found:", COSMETICS.length);
+    console.error(
+      "Squishlish catalogue should contain 200 items. Found:",
+      COSMETICS.length
+    );
   }
 
   // ==========================================
@@ -284,6 +477,8 @@
     COSMETIC_PRICES[item.id] =
       RARITY_PRICES[item.rarity] + (index % 5) * 10;
   });
+
+  // Keep the original prices for the original 11 cosmetics.
 
   Object.assign(COSMETIC_PRICES, {
     "blue-cap": 100,
@@ -305,18 +500,21 @@
 
   const PACKS = {
     basic: {
+      id: "basic",
       name: "Basic Pack",
       price: 150,
       minRarity: 0,
       maxRarity: 1
     },
     rare: {
+      id: "rare",
       name: "Rare Pack",
       price: 350,
       minRarity: 2,
       maxRarity: 4
     },
     legendary: {
+      id: "legendary",
       name: "Legendary Pack",
       price: 750,
       minRarity: 3,
@@ -331,8 +529,10 @@
   const PLAYTIME_SETTINGS = {
     xpInterval: 10 * 60,
     xpReward: 25,
+
     tokenInterval: 15 * 60,
     tokenReward: 25,
+
     saveInterval: 5
   };
 
@@ -344,15 +544,25 @@
     xp: 0,
     level: 1,
     tokens: 0,
+
     achievements: [],
     visitedGames: [],
     visitedCategories: [],
+
     cosmetics: [],
+
     equipped: {
       hat: null,
       glasses: null,
-      effect: null
+      outfit: null,
+      accessory: null,
+      mask: null,
+      aura: null,
+      trail: null,
+      mystery: null,
+      special: null
     },
+
     playtimeSeconds: 0,
     playtimeXPClaimed: 0,
     playtimeSTClaimed: 0
@@ -366,15 +576,24 @@
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
 
-      if (!saved) return cloneDefault();
-
-      const parsed = JSON.parse(saved);
-
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      if (!saved) {
         return cloneDefault();
       }
 
-      const data = { ...cloneDefault(), ...parsed };
+      const parsed = JSON.parse(saved);
+
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        Array.isArray(parsed)
+      ) {
+        return cloneDefault();
+      }
+
+      const data = {
+        ...cloneDefault(),
+        ...parsed
+      };
 
       data.achievements = Array.isArray(parsed.achievements)
         ? [...new Set(parsed.achievements)]
@@ -394,24 +613,64 @@
         ? [...new Set(parsed.cosmetics)]
         : [];
 
+      // Start with all nine current equipment slots.
       data.equipped = {
         ...DEFAULT_PROGRESS.equipped,
         ...(parsed.equipped || {})
       };
 
+      // Migrate items from the old three-slot system.
+      // Old accessory items could have been stored in "hat".
+      // Old masks could have been stored in "glasses".
+      // Outfits, auras, trails and mystery items could have
+      // been stored in the old shared "effect" slot.
+
+      const oldEquipped = parsed.equipped || {};
+
+      ["hat", "glasses", "effect"].forEach(oldSlot => {
+        const id = oldEquipped[oldSlot];
+
+        if (!id) return;
+
+        const cosmetic = COSMETICS.find(item => item.id === id);
+
+        if (cosmetic) {
+          data.equipped[cosmetic.slot] = id;
+        }
+      });
+
+      // The old shared slot is no longer used.
+      delete data.equipped.effect;
+
+      // Make sure every slot exists.
+      EQUIPMENT_SLOTS.forEach(slot => {
+        if (!(slot in data.equipped)) {
+          data.equipped[slot] = null;
+        }
+      });
+
       data.xp = Math.max(0, Number(data.xp) || 0);
       data.level = Math.max(1, Number(data.level) || 1);
       data.tokens = Math.max(0, Number(data.tokens) || 0);
 
-      data.playtimeSeconds = Math.max(0, Number(data.playtimeSeconds) || 0);
-      data.playtimeXPClaimed = Math.max(0, Number(data.playtimeXPClaimed) || 0);
-      data.playtimeSTClaimed = Math.max(0, Number(data.playtimeSTClaimed) || 0);
+      data.playtimeSeconds =
+        Math.max(0, Number(data.playtimeSeconds) || 0);
 
-      data.visitedGames = [...new Set(
-        data.visitedGames.map(game => GAME_ALIASES[game] || game)
-      )];
+      data.playtimeXPClaimed =
+        Math.max(0, Number(data.playtimeXPClaimed) || 0);
+
+      data.playtimeSTClaimed =
+        Math.max(0, Number(data.playtimeSTClaimed) || 0);
+
+      // Normalize older game page names.
+      data.visitedGames = [
+        ...new Set(
+          data.visitedGames.map(game => GAME_ALIASES[game] || game)
+        )
+      ];
 
       return data;
+
     } catch (error) {
       console.error("Could not load Squishlish progress:", error);
       return cloneDefault();
@@ -420,24 +679,35 @@
 
   let progress = loadProgress();
 
+  // ==========================================
+  // SAVING
+  // ==========================================
+
   function save(notify = true) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(progress)
+      );
     } catch (error) {
       console.error("Could not save Squishlish progress:", error);
     }
 
     if (notify) {
-      window.dispatchEvent(new CustomEvent("squishlish:update"));
+      window.dispatchEvent(
+        new CustomEvent("squishlish:update")
+      );
     }
   }
 
-  // If another Squishlish tab changes localStorage, refresh this tab's
-  // in-memory progress as well.
+  // Synchronize other open Squishlish tabs.
   window.addEventListener("storage", event => {
     if (event.key === STORAGE_KEY && event.newValue) {
       progress = loadProgress();
-      window.dispatchEvent(new CustomEvent("squishlish:update"));
+
+      window.dispatchEvent(
+        new CustomEvent("squishlish:update")
+      );
     }
   });
 
@@ -446,7 +716,11 @@
   // ==========================================
 
   function setupNotifications() {
-    if (document.getElementById("squishlish-notifications")) return;
+    if (
+      document.getElementById("squishlish-notifications")
+    ) {
+      return;
+    }
 
     const style = document.createElement("style");
 
@@ -482,8 +756,13 @@
         animation: squish-toast-out .25s ease forwards;
       }
 
-      .squishlish-toast-icon { font-size: 32px; }
-      .squishlish-toast-content { flex: 1; }
+      .squishlish-toast-icon {
+        font-size: 32px;
+      }
+
+      .squishlish-toast-content {
+        flex: 1;
+      }
 
       .squishlish-toast-heading {
         color: #a78bfa;
@@ -513,12 +792,21 @@
       }
 
       @keyframes squish-toast-in {
-        from { opacity: 0; transform: translateX(25px); }
-        to { opacity: 1; transform: translateX(0); }
+        from {
+          opacity: 0;
+          transform: translateX(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
       }
 
       @keyframes squish-toast-out {
-        to { opacity: 0; transform: translateX(25px); }
+        to {
+          opacity: 0;
+          transform: translateX(25px);
+        }
       }
 
       @media(max-width:480px) {
@@ -533,13 +821,18 @@
     document.head.appendChild(style);
 
     const container = document.createElement("div");
+
     container.id = "squishlish-notifications";
     container.setAttribute("aria-live", "polite");
+
     document.body.appendChild(container);
   }
 
   function showNotification(icon, heading, title, rewards) {
-    const container = document.getElementById("squishlish-notifications");
+    const container = document.getElementById(
+      "squishlish-notifications"
+    );
+
     if (!container) return;
 
     const toast = document.createElement("div");
@@ -569,7 +862,12 @@
     close.textContent = "×";
     close.setAttribute("aria-label", "Close notification");
 
-    content.append(headingElement, titleElement, rewardsElement);
+    content.append(
+      headingElement,
+      titleElement,
+      rewardsElement
+    );
+
     toast.append(iconElement, content, close);
     container.appendChild(toast);
 
@@ -597,7 +895,7 @@
       item.icon,
       "🏆 ACHIEVEMENT UNLOCKED!",
       item.title,
-      `+${item.rewardXP} XP  ·  +${item.rewardST} SquishTokens`
+      `+${item.rewardXP} XP · +${item.rewardST} SquishTokens`
     );
   });
 
@@ -652,7 +950,9 @@
   function awardXP(amount) {
     amount = Number(amount);
 
-    if (!Number.isFinite(amount) || amount <= 0) return;
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return;
+    }
 
     progress.xp += amount;
 
@@ -661,10 +961,15 @@
       progress.level++;
       progress.tokens += 50;
 
-      window.dispatchEvent(new CustomEvent("squishlish:levelup", {
-        detail: { level: progress.level }
-      }));
+      window.dispatchEvent(
+        new CustomEvent("squishlish:levelup", {
+          detail: {
+            level: progress.level
+          }
+        })
+      );
 
+      // Every fifth level awards one random unowned cosmetic.
       if (progress.level % 5 === 0) {
         const available = COSMETICS.filter(
           item => !progress.cosmetics.includes(item.id)
@@ -677,9 +982,11 @@
 
           progress.cosmetics.push(reward.id);
 
-          window.dispatchEvent(new CustomEvent("squishlish:cosmetic", {
-            detail: reward
-          }));
+          window.dispatchEvent(
+            new CustomEvent("squishlish:cosmetic", {
+              detail: reward
+            })
+          );
         }
       }
     }
@@ -697,16 +1004,23 @@
       achievement => achievement.id === id
     );
 
-    if (!item || progress.achievements.includes(id)) return false;
+    if (
+      !item ||
+      progress.achievements.includes(id)
+    ) {
+      return false;
+    }
 
     progress.achievements.push(id);
     progress.tokens += item.rewardST;
 
     save();
 
-    window.dispatchEvent(new CustomEvent("squishlish:achievement", {
-      detail: item
-    }));
+    window.dispatchEvent(
+      new CustomEvent("squishlish:achievement", {
+        detail: item
+      })
+    );
 
     awardXP(item.rewardXP);
     save();
@@ -725,25 +1039,49 @@
         .filter(Boolean)
     );
 
-    if (gameCount >= 1) unlockAchievement("first-game");
-    if (gameCount >= 5) unlockAchievement("explorer");
-    if (gameCount >= 10) unlockAchievement("game-collector");
-    if (gameCount >= ALL_GAMES.length) unlockAchievement("legend");
+    if (gameCount >= 1) {
+      unlockAchievement("first-game");
+    }
 
-    if (categoryCount >= 1) unlockAchievement("category-hopper");
+    if (gameCount >= 5) {
+      unlockAchievement("explorer");
+    }
+
+    if (gameCount >= 10) {
+      unlockAchievement("game-collector");
+    }
+
+    if (gameCount >= ALL_GAMES.length) {
+      unlockAchievement("legend");
+    }
+
+    if (categoryCount >= 1) {
+      unlockAchievement("category-hopper");
+    }
+
     if (categoryCount >= ALL_CATEGORIES.length) {
       unlockAchievement("all-rounder");
     }
 
-    if (ALL_CATEGORIES.every(
-      category => visitedGameCategories.has(category)
-    )) {
+    if (
+      ALL_CATEGORIES.every(category =>
+        visitedGameCategories.has(category)
+      )
+    ) {
       unlockAchievement("everything");
     }
 
-    if (cosmeticCount >= 1) unlockAchievement("first-cosmetic");
-    if (cosmeticCount >= 3) unlockAchievement("style-starter");
-    if (cosmeticCount >= 5) unlockAchievement("wardrobe");
+    if (cosmeticCount >= 1) {
+      unlockAchievement("first-cosmetic");
+    }
+
+    if (cosmeticCount >= 3) {
+      unlockAchievement("style-starter");
+    }
+
+    if (cosmeticCount >= 5) {
+      unlockAchievement("wardrobe");
+    }
   }
 
   // ==========================================
@@ -757,16 +1095,21 @@
     document.hasFocus();
 
   let lastPlaytimeSave = Math.floor(
-    progress.playtimeSeconds / PLAYTIME_SETTINGS.saveInterval
+    progress.playtimeSeconds /
+    PLAYTIME_SETTINGS.saveInterval
   );
 
   function isPlaytimeActive() {
-    return document.visibilityState === "visible" && document.hasFocus();
+    return (
+      document.visibilityState === "visible" &&
+      document.hasFocus()
+    );
   }
 
   function processPlaytimeRewards() {
     const xpIntervals = Math.floor(
-      progress.playtimeSeconds / PLAYTIME_SETTINGS.xpInterval
+      progress.playtimeSeconds /
+      PLAYTIME_SETTINGS.xpInterval
     );
 
     while (progress.playtimeXPClaimed < xpIntervals) {
@@ -774,16 +1117,19 @@
 
       awardXP(PLAYTIME_SETTINGS.xpReward);
 
-      window.dispatchEvent(new CustomEvent("squishlish:playtime", {
-        detail: {
-          type: "xp",
-          amount: PLAYTIME_SETTINGS.xpReward
-        }
-      }));
+      window.dispatchEvent(
+        new CustomEvent("squishlish:playtime", {
+          detail: {
+            type: "xp",
+            amount: PLAYTIME_SETTINGS.xpReward
+          }
+        })
+      );
     }
 
     const tokenIntervals = Math.floor(
-      progress.playtimeSeconds / PLAYTIME_SETTINGS.tokenInterval
+      progress.playtimeSeconds /
+      PLAYTIME_SETTINGS.tokenInterval
     );
 
     while (progress.playtimeSTClaimed < tokenIntervals) {
@@ -792,12 +1138,14 @@
 
       save();
 
-      window.dispatchEvent(new CustomEvent("squishlish:playtime", {
-        detail: {
-          type: "tokens",
-          amount: PLAYTIME_SETTINGS.tokenReward
-        }
-      }));
+      window.dispatchEvent(
+        new CustomEvent("squishlish:playtime", {
+          detail: {
+            type: "tokens",
+            amount: PLAYTIME_SETTINGS.tokenReward
+          }
+        })
+      );
     }
   }
 
@@ -813,10 +1161,12 @@
 
       if (elapsed > 0) {
         progress.playtimeSeconds += elapsed;
+
         processPlaytimeRewards();
 
         const currentSaveBucket = Math.floor(
-          progress.playtimeSeconds / PLAYTIME_SETTINGS.saveInterval
+          progress.playtimeSeconds /
+          PLAYTIME_SETTINGS.saveInterval
         );
 
         if (currentSaveBucket > lastPlaytimeSave) {
@@ -838,7 +1188,9 @@
     wasPlaytimeActive = isPlaytimeActive();
     lastPlaytimeTick = Date.now();
 
-    if (document.visibilityState === "hidden") save(false);
+    if (document.visibilityState === "hidden") {
+      save(false);
+    }
   });
 
   window.addEventListener("blur", () => {
@@ -881,10 +1233,21 @@
       unlockAchievement("welcome");
     }
 
-    if (page === "library") unlockAchievement("bookworm");
-    if (page === "achievements") unlockAchievement("trophy-room");
-    if (page === "shop") unlockAchievement("shop-visitor");
-    if (page === "profile") unlockAchievement("profile-visitor");
+    if (page === "library") {
+      unlockAchievement("bookworm");
+    }
+
+    if (page === "achievements") {
+      unlockAchievement("trophy-room");
+    }
+
+    if (page === "shop") {
+      unlockAchievement("shop-visitor");
+    }
+
+    if (page === "profile") {
+      unlockAchievement("profile-visitor");
+    }
 
     if (ALL_CATEGORIES.includes(page)) {
       if (!progress.visitedCategories.includes(page)) {
@@ -913,11 +1276,17 @@
   }
 
   function getOwnedCosmetics() {
-    return progress.cosmetics.map(getCosmetic).filter(Boolean);
+    return progress.cosmetics
+      .map(getCosmetic)
+      .filter(Boolean);
   }
 
   function ownsCosmetic(id) {
     return progress.cosmetics.includes(id);
+  }
+
+  function getCosmeticPrices() {
+    return { ...COSMETIC_PRICES };
   }
 
   // ==========================================
@@ -928,17 +1297,26 @@
     const cosmetic = getCosmetic(id);
 
     if (!cosmetic) {
-      return { success: false, message: "Cosmetic not found." };
+      return {
+        success: false,
+        message: "Cosmetic not found."
+      };
     }
 
     if (ownsCosmetic(id)) {
-      return { success: false, message: "You already own this cosmetic!" };
+      return {
+        success: false,
+        message: "You already own this cosmetic!"
+      };
     }
 
     const price = COSMETIC_PRICES[id];
 
     if (progress.tokens < price) {
-      return { success: false, message: "Not enough SquishTokens!" };
+      return {
+        success: false,
+        message: "Not enough SquishTokens!"
+      };
     }
 
     progress.tokens -= price;
@@ -947,9 +1325,11 @@
     save();
     checkAchievements();
 
-    window.dispatchEvent(new CustomEvent("squishlish:cosmetic", {
-      detail: cosmetic
-    }));
+    window.dispatchEvent(
+      new CustomEvent("squishlish:cosmetic", {
+        detail: cosmetic
+      })
+    );
 
     return {
       success: true,
@@ -967,11 +1347,17 @@
     const pack = PACKS[packId];
 
     if (!pack) {
-      return { success: false, message: "Booster pack not found." };
+      return {
+        success: false,
+        message: "Booster pack not found."
+      };
     }
 
     if (progress.tokens < pack.price) {
-      return { success: false, message: "Not enough SquishTokens!" };
+      return {
+        success: false,
+        message: "Not enough SquishTokens!"
+      };
     }
 
     const available = COSMETICS.filter(item => {
@@ -1001,9 +1387,11 @@
     save();
     checkAchievements();
 
-    window.dispatchEvent(new CustomEvent("squishlish:cosmetic", {
-      detail: reward
-    }));
+    window.dispatchEvent(
+      new CustomEvent("squishlish:cosmetic", {
+        detail: reward
+      })
+    );
 
     return {
       success: true,
@@ -1021,14 +1409,28 @@
     const cosmetic = getCosmetic(id);
 
     if (!cosmetic) {
-      return { success: false, message: "Cosmetic not found." };
+      return {
+        success: false,
+        message: "Cosmetic not found."
+      };
     }
 
     if (!ownsCosmetic(id)) {
-      return { success: false, message: "You do not own this cosmetic!" };
+      return {
+        success: false,
+        message: "You do not own this cosmetic!"
+      };
+    }
+
+    if (!EQUIPMENT_SLOTS.includes(cosmetic.slot)) {
+      return {
+        success: false,
+        message: "This cosmetic has an invalid equipment slot."
+      };
     }
 
     progress.equipped[cosmetic.slot] = id;
+
     save();
 
     return {
@@ -1039,28 +1441,42 @@
   }
 
   function unequipCosmetic(slot) {
-    if (!Object.prototype.hasOwnProperty.call(progress.equipped, slot)) {
-      return { success: false, message: "Invalid cosmetic slot." };
+    if (!EQUIPMENT_SLOTS.includes(slot)) {
+      return {
+        success: false,
+        message: "Invalid cosmetic slot."
+      };
     }
 
     progress.equipped[slot] = null;
+
     save();
 
-    return { success: true, message: "Cosmetic unequipped!" };
+    return {
+      success: true,
+      message: "Cosmetic unequipped!"
+    };
   }
 
   // ==========================================
-  // DEVELOPER TOOLS API
+  // DEVELOPER TOOLS
   // ==========================================
 
   function devAdjustTokens(amount) {
     amount = Number(amount);
 
     if (!Number.isSafeInteger(amount)) {
-      return { success: false, message: "Enter a valid whole number." };
+      return {
+        success: false,
+        message: "Enter a valid whole number."
+      };
     }
 
-    progress.tokens = Math.max(0, progress.tokens + amount);
+    progress.tokens = Math.max(
+      0,
+      progress.tokens + amount
+    );
+
     save();
 
     return {
@@ -1073,11 +1489,18 @@
   function devSetTokens(amount) {
     amount = Number(amount);
 
-    if (!Number.isSafeInteger(amount) || amount < 0) {
-      return { success: false, message: "Enter a valid token balance." };
+    if (
+      !Number.isSafeInteger(amount) ||
+      amount < 0
+    ) {
+      return {
+        success: false,
+        message: "Enter a valid token balance."
+      };
     }
 
     progress.tokens = amount;
+
     save();
 
     return {
@@ -1091,14 +1514,21 @@
     const cosmetic = getCosmetic(id);
 
     if (!cosmetic) {
-      return { success: false, message: "Cosmetic not found." };
+      return {
+        success: false,
+        message: "Cosmetic not found."
+      };
     }
 
     if (ownsCosmetic(id)) {
-      return { success: false, message: "You already own this cosmetic." };
+      return {
+        success: false,
+        message: "You already own this cosmetic."
+      };
     }
 
     progress.cosmetics.push(id);
+
     save();
 
     return {
@@ -1117,7 +1547,9 @@
       };
     }
 
-    progress.cosmetics = progress.cosmetics.filter(item => item !== id);
+    progress.cosmetics = progress.cosmetics.filter(
+      item => item !== id
+    );
 
     for (const slot of Object.keys(progress.equipped)) {
       if (progress.equipped[slot] === id) {
@@ -1134,10 +1566,15 @@
   }
 
   function devSetAchievement(id, unlocked) {
-    const achievement = ACHIEVEMENTS.find(item => item.id === id);
+    const achievement = ACHIEVEMENTS.find(
+      item => item.id === id
+    );
 
     if (!achievement) {
-      return { success: false, message: "Achievement not found." };
+      return {
+        success: false,
+        message: "Achievement not found."
+      };
     }
 
     if (unlocked) {
@@ -1149,6 +1586,7 @@
       }
 
       progress.achievements.push(id);
+
     } else {
       if (!progress.achievements.includes(id)) {
         return {
@@ -1158,20 +1596,25 @@
       }
 
       progress.achievements =
-        progress.achievements.filter(item => item !== id);
+        progress.achievements.filter(
+          item => item !== id
+        );
     }
 
-    // Manual developer unlocks do not award normal XP or tokens.
+    // Manual developer changes do not award normal rewards.
     save();
 
     return {
       success: true,
-      message: unlocked ? "Achievement unlocked!" : "Achievement removed!"
+      message: unlocked
+        ? "Achievement unlocked!"
+        : "Achievement removed!"
     };
   }
 
   function devResetProgress() {
     progress = cloneDefault();
+
     save();
 
     return {
@@ -1185,8 +1628,10 @@
   // ==========================================
 
   window.Squishlish = {
+    // Player data
     getProgress: () => progress,
 
+    // Achievements
     getAchievements: () => ACHIEVEMENTS,
     achievements: ACHIEVEMENTS,
 
@@ -1194,43 +1639,61 @@
       return progress.achievements;
     },
 
-    nextLevelXP,
-
-    awardXP,
     unlockAchievement,
     checkAchievements,
+
+    // XP and levels
+    awardXP,
+    nextLevelXP,
+
+    // Page tracking
     trackCurrentPage,
 
+    // Cosmetics
     getCosmetics: () => COSMETICS,
     getCosmetic,
     getOwnedCosmetics,
-    getCosmeticPrices: () => COSMETIC_PRICES,
+    getCosmeticPrices,
     ownsCosmetic,
 
-    buyCosmetic,
+    // Equipment
+    getEquipmentSlots: () => [...EQUIPMENT_SLOTS],
     equipCosmetic,
     unequipCosmetic,
 
+    // Shop
+    buyCosmetic,
     getPacks: () => PACKS,
     openPack,
-
     getShopCategories: () => SHOP_CATEGORIES,
 
+    // Playtime
     getPlaytime: () => ({
       totalSeconds: progress.playtimeSeconds,
-      totalMinutes: Math.floor(progress.playtimeSeconds / 60),
+
+      totalMinutes: Math.floor(
+        progress.playtimeSeconds / 60
+      ),
+
       xpClaimed: progress.playtimeXPClaimed,
       tokensClaimed: progress.playtimeSTClaimed,
+
       nextXPReward:
         PLAYTIME_SETTINGS.xpInterval -
-        (progress.playtimeSeconds % PLAYTIME_SETTINGS.xpInterval),
+        (
+          progress.playtimeSeconds %
+          PLAYTIME_SETTINGS.xpInterval
+        ),
+
       nextTokenReward:
         PLAYTIME_SETTINGS.tokenInterval -
-        (progress.playtimeSeconds % PLAYTIME_SETTINGS.tokenInterval)
+        (
+          progress.playtimeSeconds %
+          PLAYTIME_SETTINGS.tokenInterval
+        )
     }),
 
-    // Developer-only API used by dev-tools.html.
-    // These functions still use the normal in-memory save system.
+    // Developer tools
     devTools: {
       adjustTokens: devAdjustTokens,
       setTokens: devSetTokens,
@@ -1240,11 +1703,17 @@
       resetProgress: devResetProgress
     },
 
+    // Game information
     allGames: ALL_GAMES,
     allCategories: ALL_CATEGORIES
   };
 
-  // Run after all listeners and APIs are ready.
+  // ==========================================
+  // START THE SYSTEM
+  // ==========================================
+
+  // Run only after notifications and the public API
+  // have been initialized.
   trackCurrentPage();
 
 })();
