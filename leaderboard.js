@@ -7,8 +7,8 @@
     // ============================================
 
     // REPLACE THESE TWO VALUES WITH YOUR OWN.
-    const SUPABASE_URL = "https://khhbhifvhzopjyogvfvw.supabase.co/rest/v1/";
-    const SUPABASE_KEY = "https://khhbhifvhzopjyogvfvw.supabase.co";
+    const SUPABASE_URL = "https://khhbhifvhzopjyogvfvw.supabase.co/";
+    const SUPABASE_KEY = "sb_publishable_toNcb4qQkHRzUd0xJtx-MA_YmkkHd-B";
 
     const TABLE = "leaderboard_players";
     const STORAGE_KEY = "squishlishProgress";
