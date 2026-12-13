@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +18,8 @@
       --border: #383653;
       --purple: #a78bfa;
       --muted: #aaa8bf;
+      --green: #4ade80;
+      --red: #fb7185;
     }
 
     body {
@@ -27,6 +30,10 @@
       font-family: Arial, sans-serif;
     }
 
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
     header {
       background: var(--panel);
       padding: 18px max(20px, 8%);
@@ -34,7 +41,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      border-bottom: 1px solid #34314e;
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
@@ -49,6 +56,7 @@
       display: flex;
       align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -56,13 +64,10 @@
       text-decoration: none;
     }
 
-    nav a:hover,
-    nav a:focus-visible {
-      color: var(--purple);
-    }
+    nav a:hover { color: var(--purple); }
 
     main {
-      width: min(100% - 32px, 460px);
+      width: min(100% - 32px, 480px);
       margin: 55px auto;
     }
 
@@ -70,13 +75,15 @@
       padding: 28px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
     }
 
     h1 {
       margin: 0 0 8px;
       text-align: center;
     }
+
+    h2 { margin-top: 0; }
 
     .intro {
       margin: 0 0 24px;
@@ -91,8 +98,6 @@
       margin-bottom: 20px;
     }
 
-    button, input { font: inherit; }
-
     .tab {
       flex: 1;
       padding: 11px;
@@ -100,7 +105,6 @@
       border-radius: 8px;
       background: #302653;
       color: #ddd4ff;
-      cursor: pointer;
     }
 
     .tab.active {
@@ -137,17 +141,35 @@
       background: #7954db;
       color: white;
       font-weight: bold;
-      cursor: pointer;
     }
 
-    .submit:hover,
-    .submit:focus-visible {
-      background: #9273ed;
-    }
+    .submit:hover { background: #9273ed; }
 
     .submit:disabled {
       cursor: wait;
-      opacity: 0.7;
+      opacity: 0.6;
+    }
+
+    .secondary {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #302e49;
+      color: white;
+    }
+
+    .secondary:hover { background: #403c60; }
+
+    .text-button {
+      display: block;
+      margin: 15px auto 0;
+      padding: 5px;
+      border: 0;
+      background: none;
+      color: var(--purple);
+      text-decoration: underline;
     }
 
     #message {
@@ -158,7 +180,57 @@
       overflow-wrap: anywhere;
     }
 
-    .hidden { display: none; }
+    #message.success { color: var(--green); }
+    #message.error { color: var(--red); }
+
+    .hidden { display: none !important; }
+
+    .account-info {
+      background: #19192d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child { border-bottom: 0; }
+
+    .info-label { color: var(--muted); }
+
+    .info-value {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #174b35;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .guest-status {
+      background: #493c20;
+      color: #facc15;
+    }
+
+    .hint {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
 
     footer {
       margin-top: 40px;
@@ -175,219 +247,904 @@
         justify-content: center;
       }
 
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
+      nav { justify-content: center; }
+      .account-card { padding: 22px; }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <a href="index.html" class="logo">🎮 SQUISHLISH</a>
 
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="library.html">Games</a>
-      <a href="achievements.html">🏆 Achievements</a>
-    </nav>
-  </header>
+<header>
+  <a href="index.html" class="logo">🎮 SQUISHLISH</a>
 
-  <main>
-    <section class="account-card">
-      <h1>Your Account</h1>
-      <p class="intro">Create an account or log in to Squishlish.</p>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="library.html">Games</a>
+    <a href="leaderboard.html">🏆 Leaderboards</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+</header>
 
-      <div class="tabs" role="tablist" aria-label="Account options">
-        <button class="tab active" id="signup-tab" type="button"
-                role="tab" aria-selected="true">
+<main>
+  <section class="account-card">
+
+    <h1>👤 Your Account</h1>
+    <p class="intro">
+      Create your Squishlish account and keep your player identity.
+    </p>
+
+    <!-- ACCOUNT FORMS -->
+
+    <div id="forms-area">
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="signup-tab" type="button">
           Create account
         </button>
-        <button class="tab" id="login-tab" type="button"
-                role="tab" aria-selected="false">
+
+        <button class="tab" id="login-tab" type="button">
           Log in
         </button>
       </div>
 
-      <form id="signup-form">
-        <label for="username">Username</label>
-        <input id="username" name="username" type="text"
-               minlength="3" maxlength="20"
-               autocomplete="username" required>
+      <!-- SIGN UP -->
 
-        <label for="signup-email">Email</label>
-        <input id="signup-email" name="email" type="email"
-               autocomplete="email" required>
+      <form id="signup-form">
+
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          minlength="3"
+          maxlength="16"
+          pattern="[A-Za-z0-9_]{3,16}"
+          autocomplete="username"
+          placeholder="YourPlayerName"
+          required
+        >
+
+        <p class="hint">
+          3–16 characters. Letters, numbers and underscores only.
+        </p>
+
+        <label for="signup-email">Email address</label>
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
 
         <label for="signup-password">Password</label>
-        <input id="signup-password" name="password" type="password"
-               minlength="8" autocomplete="new-password" required>
+        <input
+          id="signup-password"
+          name="password"
+          type="password"
+          minlength="8"
+          autocomplete="new-password"
+          placeholder="At least 8 characters"
+          required
+        >
 
-        <button class="submit" type="submit">Create account</button>
+        <button class="submit" type="submit">
+          Create my account
+        </button>
+
       </form>
+
+      <!-- LOG IN -->
 
       <form id="login-form" class="hidden">
-        <label for="login-email">Email</label>
-        <input id="login-email" name="email" type="email"
-               autocomplete="email" required>
+
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
 
         <label for="login-password">Password</label>
-        <input id="login-password" name="password" type="password"
-               autocomplete="current-password" required>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
 
-        <button class="submit" type="submit">Log in</button>
+        <button class="submit" type="submit">
+          Log in
+        </button>
+
+        <button
+          class="text-button"
+          type="button"
+          id="forgot-button"
+        >
+          Forgot your password?
+        </button>
+
       </form>
 
-      <p id="message" role="status" aria-live="polite"></p>
-    </section>
-  </main>
+      <!-- REQUEST PASSWORD RESET -->
 
-  <footer>
-    <p>© 2026 Squishlish's Unblocked Games</p>
-    <p>Made for fun. Play responsibly.</p>
-  </footer>
+      <form id="forgot-form" class="hidden">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://jinudpvnrnmbluudhoyy.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_d3j4WxL0MaXIQ1yNZ-8qAQ_tdUSesa2";
+        <h2>Reset your password</h2>
 
-    const supabase = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
+        <p class="hint">
+          Enter your email address and we'll send you a password reset link.
+        </p>
+
+        <label for="forgot-email">Email address</label>
+        <input
+          id="forgot-email"
+          type="email"
+          autocomplete="email"
+          required
+        >
+
+        <button class="submit" type="submit">
+          Send reset link
+        </button>
+
+        <button class="secondary" type="button" id="back-login">
+          Back to login
+        </button>
+
+      </form>
+
+      <!-- SET NEW PASSWORD -->
+
+      <form id="new-password-form" class="hidden">
+
+        <h2>Choose a new password</h2>
+
+        <label for="new-password">New password</label>
+        <input
+          id="new-password"
+          type="password"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirm-password">Confirm password</label>
+        <input
+          id="confirm-password"
+          type="password"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <button class="submit" type="submit">
+          Save new password
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- LOGGED-IN ACCOUNT -->
+
+    <div id="account-area" class="hidden">
+
+      <h2>Welcome to Squishlish! 🎉</h2>
+
+      <p class="hint">
+        Your account is connected to your Squishlish player identity.
+      </p>
+
+      <div class="account-info">
+
+        <div class="info-row">
+          <span class="info-label">Username</span>
+          <strong class="info-value" id="account-username">—</strong>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="account-email">—</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Account type</span>
+          <span class="info-value" id="account-type">—</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Status</span>
+          <span id="account-status" class="status">Connected</span>
+        </div>
+
+      </div>
+
+      <a
+        href="leaderboard.html"
+        class="submit"
+        style="display:block;text-align:center;text-decoration:none;margin-top:20px"
+      >
+        View global leaderboards 🏆
+      </a>
+
+      <a
+        href="profile.html"
+        class="secondary"
+        style="display:block;text-align:center;text-decoration:none"
+      >
+        View my dashboard
+      </a>
+
+      <button class="secondary" id="logout-button" type="button">
+        Log out
+      </button>
+
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Squishlish's Unblocked Games</p>
+  <p>Made for fun. Play responsibly.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  // ==========================================
+  // SUPABASE CONFIGURATION
+  // ==========================================
+
+  const SUPABASE_URL =
+    "https://khhbhifvhzopjyogvfvw.supabase.co";
+
+  // Use the SAME publishable key as leaderboard.js.
+  const SUPABASE_KEY =
+    "sb_publishable_toNcb4qQkHRzUd0xJtx-MA_YmkkHd-B";
+
+  const TABLE = "leaderboard_players";
+
+  const REDIRECT_URL =
+    "https://squishlish.github.io/Squishlish_Unblocked_Games/account.html";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
+  // ==========================================
+  // ELEMENTS
+  // ==========================================
+
+  const $ = id => document.getElementById(id);
+
+  const formsArea = $("forms-area");
+  const accountArea = $("account-area");
+
+  const signupForm = $("signup-form");
+  const loginForm = $("login-form");
+  const forgotForm = $("forgot-form");
+  const newPasswordForm = $("new-password-form");
+
+  const signupTab = $("signup-tab");
+  const loginTab = $("login-tab");
+
+  const message = $("message");
+
+  let recoveryMode = false;
+
+  // ==========================================
+  // MESSAGE HELPERS
+  // ==========================================
+
+  function setMessage(text, type = "") {
+    message.textContent = text;
+    message.className = type;
+  }
+
+  function setBusy(form, busy, text) {
+    const button = form.querySelector("button[type='submit']");
+
+    if (!button) return;
+
+    if (busy) {
+      button.dataset.originalText = button.textContent;
+      button.textContent = text || "Please wait...";
+    } else {
+      button.textContent =
+        button.dataset.originalText || button.textContent;
+    }
+
+    button.disabled = busy;
+  }
+
+  function showForm(form) {
+    signupForm.classList.add("hidden");
+    loginForm.classList.add("hidden");
+    forgotForm.classList.add("hidden");
+    newPasswordForm.classList.add("hidden");
+
+    if (form) form.classList.remove("hidden");
+  }
+
+  function showSignup() {
+    showForm(signupForm);
+
+    signupTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    setMessage("");
+  }
+
+  function showLogin() {
+    showForm(loginForm);
+
+    loginTab.classList.add("active");
+    signupTab.classList.remove("active");
+
+    setMessage("");
+  }
+
+  // ==========================================
+  // LOCAL PROGRESS
+  // ==========================================
+
+  function readLocalProgress() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("squishlishProgress") || "{}"
+      ) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function getLocalStats() {
+    const progress = readLocalProgress();
+
+    const level = Math.max(
+      1,
+      Math.floor(Number(progress.level) || 1)
     );
 
-    const signupForm = document.getElementById("signup-form");
-    const loginForm = document.getElementById("login-form");
-    const signupTab = document.getElementById("signup-tab");
-    const loginTab = document.getElementById("login-tab");
-    const message = document.getElementById("message");
+    const xp = Math.max(
+      0,
+      Number(progress.xp) || 0
+    );
 
-    function setMessage(text) {
-      message.textContent = text;
+    const previousLevels = level - 1;
+
+    const totalXP = Math.floor(
+      previousLevels * 100 +
+      25 * previousLevels * (previousLevels - 1) / 2 +
+      xp
+    );
+
+    return {
+      level,
+      xp_total: totalXP,
+
+      achievements_count:
+        Array.isArray(progress.achievements)
+          ? new Set(progress.achievements).size
+          : 0,
+
+      cosmetics_count:
+        Array.isArray(progress.cosmetics)
+          ? new Set(progress.cosmetics).size
+          : 0,
+
+      games_played:
+        Array.isArray(progress.visitedGames)
+          ? new Set(progress.visitedGames).size
+          : 0,
+
+      playtime_seconds: Math.max(
+        0,
+        Math.floor(Number(progress.playtimeSeconds) || 0)
+      )
+    };
+  }
+
+  // ==========================================
+  // SAVE PLAYER TO GLOBAL LEADERBOARD
+  // ==========================================
+
+  async function saveLeaderboardProfile(user, username) {
+    if (!user || !username) {
+      throw new Error("Missing player information.");
     }
 
-    function setBusy(form, busy) {
-      form.querySelector("button[type='submit']").disabled = busy;
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+      throw new Error(
+        "Username must contain 3–16 letters, numbers or underscores."
+      );
     }
 
-    async function createProfileIfMissing(user) {
-      const { data: profile, error: readError } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("id", user.id)
-        .maybeSingle();
+    const { data: existing, error: readError } = await db
+      .from(TABLE)
+      .select("*")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
-      if (readError) throw readError;
-      if (profile) return;
+    if (readError) throw readError;
 
-      const username = user.user_metadata?.username;
+    const local = getLocalStats();
 
-      if (!username) {
-        throw new Error("No username was saved for this account.");
+    // Never reduce existing leaderboard stats during account setup.
+    const stats = {
+      level: Math.max(local.level, Number(existing?.level) || 1),
+
+      xp_total: Math.max(
+        local.xp_total,
+        Number(existing?.xp_total) || 0
+      ),
+
+      achievements_count: Math.max(
+        local.achievements_count,
+        Number(existing?.achievements_count) || 0
+      ),
+
+      cosmetics_count: Math.max(
+        local.cosmetics_count,
+        Number(existing?.cosmetics_count) || 0
+      ),
+
+      games_played: Math.max(
+        local.games_played,
+        Number(existing?.games_played) || 0
+      ),
+
+      playtime_seconds: Math.max(
+        local.playtime_seconds,
+        Number(existing?.playtime_seconds) || 0
+      )
+    };
+
+    const { error } = await db
+      .from(TABLE)
+      .upsert(
+        {
+          user_id: user.id,
+          username,
+          ...stats
+        },
+        {
+          onConflict: "user_id"
+        }
+      );
+
+    if (error) {
+      if (error.code === "23505") {
+        throw new Error(
+          "That username is already taken. Please choose another."
+        );
       }
 
-      const { error: insertError } = await supabase
-        .from("profiles")
-        .insert({
-          id: user.id,
-          username,
-          cosmetics: {}
+      throw error;
+    }
+  }
+
+  // ==========================================
+  // DISPLAY CURRENT ACCOUNT
+  // ==========================================
+
+  async function showAccount(user) {
+    if (!user) return;
+
+    const { data: profile, error } = await db
+      .from(TABLE)
+      .select("username")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const username =
+      profile?.username ||
+      user.user_metadata?.username ||
+      "Player";
+
+    formsArea.classList.add("hidden");
+    accountArea.classList.remove("hidden");
+
+    $("account-username").textContent = username;
+    $("account-email").textContent =
+      user.email || "No email address";
+
+    const isGuest = user.is_anonymous === true;
+
+    $("account-type").textContent =
+      isGuest ? "Guest player" : "Registered account";
+
+    $("account-status").textContent =
+      isGuest ? "Guest session" : "Connected";
+
+    $("account-status").className =
+      isGuest ? "status guest-status" : "status";
+
+    if (isGuest) {
+      setMessage(
+        "You're currently playing as a guest. Create an account to add an email and password.",
+        ""
+      );
+    } else {
+      setMessage("Your account is connected!", "success");
+    }
+  }
+
+  // ==========================================
+  // CREATE ACCOUNT / UPGRADE GUEST
+  // ==========================================
+
+  signupForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    setBusy(signupForm, true, "Creating account...");
+    setMessage("Setting up your Squishlish account...");
+
+    const username = $("username").value.trim();
+    const email = $("signup-email").value.trim();
+    const password = $("signup-password").value;
+
+    try {
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+        throw new Error(
+          "Username must contain 3–16 letters, numbers or underscores."
+        );
+      }
+
+      const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      const currentUser = sessionData.session?.user;
+
+      let user;
+
+      if (currentUser?.is_anonymous) {
+
+        // Upgrade the EXISTING guest identity.
+        // This keeps the same Supabase user ID.
+
+        const { data, error } = await db.auth.updateUser({
+          email,
+          password,
+          data: { username }
         });
 
-      if (insertError) throw insertError;
-    }
+        if (error) throw error;
 
-    signupTab.addEventListener("click", () => {
-      signupForm.classList.remove("hidden");
-      loginForm.classList.add("hidden");
-      signupTab.classList.add("active");
-      loginTab.classList.remove("active");
-      signupTab.setAttribute("aria-selected", "true");
-      loginTab.setAttribute("aria-selected", "false");
-      setMessage("");
-    });
+        user = data.user;
 
-    loginTab.addEventListener("click", () => {
-      loginForm.classList.remove("hidden");
-      signupForm.classList.add("hidden");
-      loginTab.classList.add("active");
-      signupTab.classList.remove("active");
-      loginTab.setAttribute("aria-selected", "true");
-      signupTab.setAttribute("aria-selected", "false");
-      setMessage("");
-    });
+        await saveLeaderboardProfile(user, username);
 
-    signupForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      setBusy(signupForm, true);
-      setMessage("Creating your account…");
+        $("signup-password").value = "";
 
-      const username = document.getElementById("username").value.trim();
-      const email = document.getElementById("signup-email").value.trim();
-      const password = document.getElementById("signup-password").value;
+        await showAccount(user);
 
-      try {
-        const { data, error } = await supabase.auth.signUp({
+        setMessage(
+          "Your guest account has been upgraded! Check your email if verification is required.",
+          "success"
+        );
+
+      } else if (currentUser) {
+
+        throw new Error(
+          "You're already logged in. Log out before creating another account."
+        );
+
+      } else {
+
+        // New account for a browser without an existing session.
+
+        const { data, error } = await db.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo:
-              "https://squishlish.github.io/Squishlish_Unblocked_Games/account.html",
+            emailRedirectTo: REDIRECT_URL,
             data: { username }
           }
         });
 
         if (error) throw error;
 
-        if (data.session && data.user) {
-          await createProfileIfMissing(data.user);
-          setMessage("Account created! Taking you to the homepage…");
-          window.location.href = "index.html";
+        user = data.user;
+
+        $("signup-password").value = "";
+
+        if (data.session && user) {
+          await saveLeaderboardProfile(user, username);
+          await showAccount(user);
+
+          setMessage(
+            "Account created successfully!",
+            "success"
+          );
         } else {
           setMessage(
-            "Account created. Check your email for a confirmation link. " +
-            "After confirming, log in here to finish setting up your profile."
+            "Account created! Check your email and click the confirmation link. Then log in here.",
+            "success"
           );
         }
-      } catch (error) {
-        setMessage(error.message || "Something went wrong creating your account.");
-      } finally {
-        setBusy(signupForm, false);
       }
-    });
 
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      setBusy(loginForm, true);
-      setMessage("Logging in…");
+    } catch (error) {
+      console.error("[Squishlish Account]", error);
 
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
+      setMessage(
+        error.message || "Could not create your account.",
+        "error"
+      );
 
-      try {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+    } finally {
+      setBusy(signupForm, false);
+    }
+  });
 
-        if (error) throw error;
+  // ==========================================
+  // LOGIN
+  // ==========================================
 
-        const { data, error: userError } = await supabase.auth.getUser();
-        if (userError) throw userError;
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        await createProfileIfMissing(data.user);
+    setBusy(loginForm, true, "Logging in...");
+    setMessage("Connecting to your account...");
 
-        setMessage("Logged in! Taking you to the homepage…");
-        window.location.href = "index.html";
-      } catch (error) {
-        setMessage(error.message || "Something went wrong logging in.");
-      } finally {
-        setBusy(loginForm, false);
+    const email = $("login-email").value.trim();
+    const password = $("login-password").value;
+
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      const user = data.user;
+
+      const { data: existing, error: readError } = await db
+        .from(TABLE)
+        .select("username")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (readError) throw readError;
+
+      const username =
+        existing?.username ||
+        user.user_metadata?.username;
+
+      if (username) {
+        await saveLeaderboardProfile(user, username);
       }
-    });
-  </script>
+
+      $("login-password").value = "";
+
+      await showAccount(user);
+
+      setMessage(
+        "Welcome back! You're logged in.",
+        "success"
+      );
+
+    } catch (error) {
+      console.error("[Squishlish Login]", error);
+
+      setMessage(
+        error.message || "Could not log in.",
+        "error"
+      );
+
+    } finally {
+      setBusy(loginForm, false);
+    }
+  });
+
+  // ==========================================
+  // PASSWORD RECOVERY
+  // ==========================================
+
+  $("forgot-button").addEventListener("click", () => {
+    showForm(forgotForm);
+    setMessage("");
+  });
+
+  $("back-login").addEventListener("click", showLogin);
+
+  forgotForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    setBusy(forgotForm, true, "Sending...");
+
+    try {
+      const email = $("forgot-email").value.trim();
+
+      const { error } = await db.auth.resetPasswordForEmail(
+        email,
+        { redirectTo: REDIRECT_URL }
+      );
+
+      if (error) throw error;
+
+      setMessage(
+        "If an account exists for that email, a password reset link has been sent.",
+        "success"
+      );
+
+    } catch (error) {
+      setMessage(error.message, "error");
+
+    } finally {
+      setBusy(forgotForm, false);
+    }
+  });
+
+  // ==========================================
+  // SET NEW PASSWORD
+  // ==========================================
+
+  newPasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const password = $("new-password").value;
+    const confirmation = $("confirm-password").value;
+
+    if (password.length < 8) {
+      setMessage("Your password must be at least 8 characters.", "error");
+      return;
+    }
+
+    if (password !== confirmation) {
+      setMessage("The passwords do not match.", "error");
+      return;
+    }
+
+    setBusy(newPasswordForm, true, "Saving...");
+
+    try {
+      const { error } = await db.auth.updateUser({
+        password
+      });
+
+      if (error) throw error;
+
+      recoveryMode = false;
+
+      $("new-password").value = "";
+      $("confirm-password").value = "";
+
+      setMessage(
+        "Password updated successfully! You can now use your new password.",
+        "success"
+      );
+
+      const { data } = await db.auth.getSession();
+
+      if (data.session?.user) {
+        await showAccount(data.session.user);
+      }
+
+    } catch (error) {
+      setMessage(error.message, "error");
+
+    } finally {
+      setBusy(newPasswordForm, false);
+    }
+  });
+
+  // ==========================================
+  // LOGOUT
+  // ==========================================
+
+  $("logout-button").addEventListener("click", async () => {
+    const button = $("logout-button");
+
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    try {
+      const { error } = await db.auth.signOut();
+
+      if (error) throw error;
+
+      accountArea.classList.add("hidden");
+      formsArea.classList.remove("hidden");
+
+      showLogin();
+
+      setMessage("You have been logged out.", "success");
+
+    } catch (error) {
+      setMessage(error.message, "error");
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Log out";
+    }
+  });
+
+  // ==========================================
+  // TAB CONTROLS
+  // ==========================================
+
+  signupTab.addEventListener("click", showSignup);
+  loginTab.addEventListener("click", showLogin);
+
+  // ==========================================
+  // AUTH STATE
+  // ==========================================
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+
+      formsArea.classList.remove("hidden");
+      accountArea.classList.add("hidden");
+
+      showForm(newPasswordForm);
+
+      setMessage("Choose your new password.");
+    }
+  });
+
+  // ==========================================
+  // INITIALIZE
+  // ==========================================
+
+  async function initialize() {
+    try {
+      const { data, error } = await db.auth.getSession();
+
+      if (error) throw error;
+
+      const session = data.session;
+
+      if (session?.user) {
+        await showAccount(session.user);
+      } else {
+        formsArea.classList.remove("hidden");
+        accountArea.classList.add("hidden");
+        showSignup();
+      }
+
+    } catch (error) {
+      console.error(error);
+
+      setMessage(
+        error.message || "Could not connect to Supabase.",
+        "error"
+      );
+    }
+  }
+
+  initialize();
+
+})();
+</script>
+
 </body>
 </html>
