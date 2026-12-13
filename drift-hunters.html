@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111126">
+
+    <title>Drift Hunters | Squishlish</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: dark;
+            --page: #111126;
+            --panel: #1c1b35;
+            --card: #242440;
+            --border: #383653;
+            --purple: #a78bfa;
+            --muted: #aaa8bf;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--page);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: var(--purple);
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--purple);
+        }
+
+        /* MAIN */
+
+        main {
+            width: 84%;
+            max-width: 1300px;
+            margin: 35px auto 60px;
+        }
+
+        .game-heading {
+            margin-bottom: 22px;
+        }
+
+        .game-heading h1 {
+            font-size: 32px;
+            margin: 0 0 10px;
+        }
+
+        .game-heading p {
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .game-label {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 6px 11px;
+            background: #30294c;
+            color: #c4b5fd;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* GAME PLAYER */
+
+        .game-window {
+            background: #080811;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .game-toolbar {
+            background: var(--panel);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .game-toolbar span {
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        .toolbar-buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            background: var(--purple);
+            color: #171326;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: #c4b5fd;
+            transform: translateY(-1px);
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            background: #080811;
+        }
+
+        #gameFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #080811;
+        }
+
+        /* GAME INFORMATION */
+
+        .game-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .info-card h2 {
+            margin: 0 0 12px;
+            color: var(--purple);
+            font-size: 20px;
+        }
+
+        .info-card p,
+        .info-card li {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            main {
+                width: 92%;
+            }
+
+            header {
+                padding: 16px 5%;
+            }
+
+            .game-heading h1 {
+                font-size: 27px;
+            }
+
+            .iframe-container {
+                height: 480px;
+            }
+
+            .game-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .iframe-container {
+                height: 380px;
+            }
+
+            .game-toolbar {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="index.html" class="logo">🎮 SQUISHLISH</a>
+
+        <nav>
+            <a href="library.html">Games</a>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <section class="game-heading">
+            <h1>🏎️ Drift Hunters</h1>
+
+            <p>
+                Choose your dream car, hit the tracks and master
+                the art of drifting! Build up your score, customise
+                your ride and become a drifting legend.
+            </p>
+
+            <span class="game-label">🏁 DRIFTING & CAR CUSTOMISATION</span>
+        </section>
+
+        <!-- GAME PLAYER -->
+
+        <section class="game-window" id="gameWindow">
+
+            <div class="game-toolbar">
+                <span>🏎️ Drift Hunters</span>
+
+                <div class="toolbar-buttons">
+                    <button class="toolbar-btn" id="fullscreenBtn">
+                        ⛶ Fullscreen
+                    </button>
+                </div>
+            </div>
+
+            <div class="iframe-container">
+
+                <iframe
+                    class="game-iframe"
+                    id="gameFrame"
+                    src="https://drifthuntersplay.com/play/drift-hunters/"
+                    width="100%"
+                    height="600"
+                    scrolling="no"
+                    frameborder="0"
+                    title="Drift Hunters"
+                    allowfullscreen
+                    allow="autoplay; fullscreen; gamepad; clipboard-write"
+                    referrerpolicy="no-referrer"
+                    style="background: black; opacity: 1;">
+                </iframe>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMATION CARDS -->
+
+        <section class="game-info">
+
+            <div class="info-card">
+                <h2>🏁 About Drift Hunters</h2>
+
+                <p>
+                    Drift Hunters is a 3D drifting game where you
+                    can choose from a huge selection of cars and
+                    take them onto different tracks.
+                </p>
+
+                <p>
+                    Earn points by performing controlled drifts,
+                    unlock more cars and upgrade your vehicle's
+                    performance.
+                </p>
+
+                <p>
+                    You can also customise your car's appearance
+                    and experiment with different setups.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h2>⌨️ Controls</h2>
+
+                <ul>
+                    <li><strong>W / Up Arrow:</strong> Accelerate</li>
+                    <li><strong>S / Down Arrow:</strong> Brake / Reverse</li>
+                    <li><strong>A / Left Arrow:</strong> Steer left</li>
+                    <li><strong>D / Right Arrow:</strong> Steer right</li>
+                    <li><strong>Space:</strong> Handbrake</li>
+                    <li><strong>C:</strong> Change camera</li>
+                    <li><strong>Left Shift:</strong> Shift up</li>
+                    <li><strong>Left Ctrl:</strong> Shift down</li>
+                </ul>
+
+                <p>
+                    Controls may vary slightly depending on the
+                    version of the game.
+                </p>
+            </div>
+
+        </section>
+
+        <a href="racing.html" class="back-link">
+            ← Back to Racing Games
+        </a>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Squishlish — PLAY MORE. WORRY LESS.
+    </footer>
+
+    <!-- FULLSCREEN + PROGRESS -->
+
+    <script>
+        const gameWindow = document.getElementById("gameWindow");
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+        fullscreenBtn.addEventListener("click", async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await gameWindow.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.error("Fullscreen unavailable:", error);
+            }
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+            fullscreenBtn.textContent = document.fullscreenElement
+                ? "✕ Exit Fullscreen"
+                : "⛶ Fullscreen";
+        });
+    </script>
+
+    <script src="progress.js"></script>
+
+</body>
+</html>
