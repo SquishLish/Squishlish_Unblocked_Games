@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111126">
+<title>Global Leaderboards | Squishlish</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --page: #111126;
+    --panel: #191932;
+    --card: #22223f;
+    --card-hover: #2b2a4b;
+    --border: #383653;
+    --purple: #a78bfa;
+    --purple-dark: #7c3aed;
+    --text: #ffffff;
+    --muted: #aaa9c4;
+    --green: #4ade80;
+    --gold: #facc15;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--purple);
+    font-size: 22px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dddced;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover, nav a.active {
+    color: var(--purple);
+}
+
+.container {
+    width: min(1250px, 90%);
+    margin: 35px auto 70px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 17px;
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.username-form {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+input {
+    background: var(--card);
+    color: white;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 9px;
+    outline: none;
+    min-width: 0;
+}
+
+input:focus {
+    border-color: var(--purple);
+}
+
+.username-form input {
+    flex: 1;
+    min-width: 160px;
+}
+
+button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: white;
+    border-radius: 9px;
+    padding: 11px 15px;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    background: var(--card-hover);
+    border-color: var(--purple);
+}
+
+.primary {
+    background: var(--purple-dark);
+    border-color: var(--purple-dark);
+    font-weight: bold;
+}
+
+.primary:hover:not(:disabled) {
+    background: #6d28d9;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.message.error {
+    color: #fb7185;
+}
+
+.message.success {
+    color: var(--green);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.player-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.mini-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.mini-stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.mini-stat strong {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 10px 13px;
+    font-size: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.tab.active {
+    background: #38285f;
+    border-color: var(--purple);
+    color: #e9ddff;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #20203b;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr {
+    background: var(--panel);
+    transition: .15s;
+}
+
+tbody tr:hover {
+    background: var(--card-hover);
+}
+
+tbody tr.my-row {
+    background: #342951;
+    outline: 1px solid #8b5cf6;
+    outline-offset: -1px;
+}
+
+.rank {
+    font-weight: 900;
+    font-size: 15px;
+    width: 65px;
+}
+
+.player-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.player-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #3b2c65;
+    font-size: 17px;
+}
+
+.you-tag {
+    color: var(--purple);
+    font-size: 9px;
+    margin-left: 5px;
+}
+
+.score {
+    color: var(--purple);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.info-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .player-mini-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 93%;
+        margin-top: 25px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">🎮 SQUISHLISH</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Games</a>
+        <a href="shop.html">Shop</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="profile.html">Dashboard</a>
+        <a href="leaderboard.html" class="active">Leaderboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">Squishlish competition</div>
+        <h1>🏆 Global Leaderboards</h1>
+        <p>
+            Compete with Squishlish players around the world.
+            Earn XP, unlock achievements and climb the rankings!
+        </p>
+    </section>
+
+    <section class="account-layout">
+
+        <div class="panel">
+            <h2>👤 Your Player Identity</h2>
+            <p class="panel-description">
+                Choose a public username for the global rankings.
+                Don't use your real name or personal information.
+            </p>
+
+            <form class="username-form" id="usernameForm">
+                <input
+                    id="usernameInput"
+                    type="text"
+                    minlength="3"
+                    maxlength="16"
+                    pattern="[A-Za-z0-9_]{3,16}"
+                    placeholder="YourPlayerName"
+                    autocomplete="off"
+                    required
+                >
+                <button class="primary" id="usernameButton" type="submit">
+                    Save Username
+                </button>
+            </form>
+
+            <div class="message" id="accountMessage" aria-live="polite">
+                Connecting to Squishlish...
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>📡 Connection Status</h2>
+            <p class="panel-description">
+                Your browser synchronizes your progress with the shared
+                Squishlish database.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong id="connectionStatus">...</strong>
+                    <span>Connection</span>
+                </div>
+
+                <div class="info-card">
+                    <strong id="syncStatus">...</strong>
+                    <span>Last sync</span>
+                </div>
+
+                <div class="info-card">
+                    <strong id="playerRank">—</strong>
+                    <span>Your displayed rank</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>📊 Your Submitted Statistics</h2>
+        <p class="panel-description">
+            These are the statistics currently submitted to the leaderboard.
+        </p>
+
+        <div class="player-mini-stats">
+            <div class="mini-stat">
+                <span>Level</span>
+                <strong id="myLevel">—</strong>
+            </div>
+
+            <div class="mini-stat">
+                <span>Total XP</span>
+                <strong id="myXP">—</strong>
+            </div>
+
+            <div class="mini-stat">
+                <span>Achievements</span>
+                <strong id="myAchievements">—</strong>
+            </div>
+
+            <div class="mini-stat">
+                <span>Cosmetics</span>
+                <strong id="myCosmetics">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="controls">
+            <div>
+                <h2>🌍 Global Rankings</h2>
+                <p class="panel-description" style="margin:5px 0 0">
+                    The top 100 players in each category.
+                </p>
+            </div>
+
+            <button id="refreshButton">↻ Refresh</button>
+        </div>
+
+        <div class="controls">
+            <div class="tabs" id="leaderboardTabs">
+                <button class="tab active" data-type="level">⭐ Level</button>
+                <button class="tab" data-type="xp">✨ Total XP</button>
+                <button class="tab" data-type="achievements">🏆 Achievements</button>
+                <button class="tab" data-type="cosmetics">🎒 Cosmetics</button>
+                <button class="tab" data-type="games">🎮 Games</button>
+                <button class="tab" data-type="playtime">⏱️ Playtime</button>
+            </div>
+
+            <div class="status" id="leaderboardStatus">
+                Loading rankings...
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th id="scoreHeading">Level</th>
+                        <th>Level</th>
+                        <th>Games</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboardBody">
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">Connecting to the leaderboard...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>ℹ️ How the Leaderboards Work</h2>
+        <p class="panel-description">
+            Your statistics are synchronized from your Squishlish browser
+            progress. The rankings are shared between players.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <strong>⭐ Level</strong>
+                <span>Your current player level.</span>
+            </div>
+
+            <div class="info-card">
+                <strong>✨ Total XP</strong>
+                <span>Your cumulative XP across all levels.</span>
+            </div>
+
+            <div class="info-card">
+                <strong>🏆 Achievements</strong>
+                <span>Number of achievements unlocked.</span>
+            </div>
+
+            <div class="info-card">
+                <strong>🎒 Cosmetics</strong>
+                <span>Number of cosmetics collected.</span>
+            </div>
+
+            <div class="info-card">
+                <strong>🎮 Games</strong>
+                <span>Different game pages visited.</span>
+            </div>
+
+            <div class="info-card">
+                <strong>⏱️ Playtime</strong>
+                <span>Total recorded Squishlish playtime.</span>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    SQUISHLISH · PLAY MORE. WORRY LESS. 🎮
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="progress.js"></script>
+<script src="leaderboard.js"></script>
+
+</body>
+</html>
